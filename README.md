@@ -14,20 +14,36 @@ Clear-Mind 是 [Enloom](../enloom/) 的**可选前置阶段（phase -1）**。En
 
 ## Status · 状态
 
-**v0.1 设计中** —— 设计 spec 已完成（brainstorming 8 轮确认），尚未实现 SKILL.md / references / prompt-assets / evals。后续将用 enloom 跑完实现流程。
+**v0.2 explore 阶段完成**（2026-06-30）—— 新增 **explore 独立前置阶段**（auto-research 前置）：3 新 reference（`explore-method` / `source-priority` / `search-strategy`）+ 1 新 template（`templates/explore.md`）+ 4 处外科手术式编辑（`SKILL.md` / `plan-method` §0 / `trigger-contract` / `glossary`），把 v0.1 plan-method §0 那条「调查优先」一行纪律升级为独立、结构化、可复用的前置阶段。用 enloom 生命周期交付（并行 4 worker 蒸馏 + control 串行收口），grounded 在真实源（aolun-ground / aolun-prepare-docs / pi-sdk DAG）。下一步:enloom-side §6 衔接 → prompt-assets/evals → dogfood → 全局安装到 `~/.agents/skills/clear-mind/`。
 
-**设计 spec**：[design/2026-06-30-clear-mind-v0.1-design.md](design/2026-06-30-clear-mind-v0.1-design.md)（含完整的锁定决策栈、技能包结构、透镜归属、哲学底色、reading list、TDD 起步法）。
+**v0.1 文档层完成**（2026-06-30）—— `clear-mind-skill/SKILL.md` + `references/`（12 文件）已用 enloom 生命周期（并行 worker 蒸馏 + control 串行收口）交付,纯文档,镜像 enloom 自己的 v0.1 起点。
+
+**设计 spec**：
+- v0.2 explore：[design/2026-06-30-clear-mind-v0.2-explore-design.md](design/2026-06-30-clear-mind-v0.2-explore-design.md)（§3 八决策锁定 / §13 自审通过）。
+- v0.1：[design/2026-06-30-clear-mind-v0.1-design.md](design/2026-06-30-clear-mind-v0.1-design.md)（含完整的锁定决策栈、技能包结构、透镜归属、哲学底色、reading list、TDD 起步法）。
+
+**可运行 skill 包**：[clear-mind-skill/](clear-mind-skill/)。
 
 ---
 
-## How it works · 两阶段
+## How it works · 阶段流
 
 ```
+                              (可选)
+clear-mind:   explore   ──→   plan     →   review
+             (phase -2)      (phase -1)    (phase 0 裁决)
+
+explore 内部(三阶段,镜像 auto-research DAG):
+  prepare  → 归一化诉求 + 信源优先级 + 搜索策略生成 + 检测读 wiki   →  explore-prep.md
+  gather   → 双模式收集 4 信源(enloom 并行 / 内联降级)            →  gather-summary.md
+  synthesize → 结合知识库 orient + 语义线索 + 信息充分度判断       →  explore.md ★
+
 Stage 1 · plan    →  诉求 + 第一性原理 + askBQ     →  .clear-mind/<proj>/plan.md
 Stage 2 · review  →  可行性 + 他山之石 + 拓展       →  .clear-mind/<proj>/review.md
                                                        (三态裁决: WORTH-IT / CONDITIONAL / KILL-OR-REFRAME)
 ```
 
+- **explore**（可选前置）：在 plan/review 之前预处理多源材料（本地一手 / 现有 wiki / Web / LLM 内置），产出 `explore.md` 让下游「拿着真实材料而非训练印象」下判断。**不做裁决**，只产材料 + 语义线索 + 信息充分度（充分/部分/不足）。不跑时 plan 内联做最小调查（v0.1 兼容）。
 - **plan**：一次性输出完整的诉求剖析 + 优化问题 + 隐含假设（askBQ 引擎），不中途打断用户;输出后用户补充细节、多维度选择。
 - **review**：一次性输出可行性（4 维工程框架）+ 他山之石（3 条件结构相似性闸门）+ 拓展（最小有效实践 MEP）,以三态裁决收尾。
 - **节奏哲学**:看全才有想法——明确反对 superpowers 的"一次一问",偏好"一次性输出 → 用户下钻确认"。
