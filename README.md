@@ -16,6 +16,13 @@ Clear-Mind 是 [Enloom](../enloom/) 的**可选前置阶段（phase -1）**。En
 
 **v0.2 explore 阶段完成**（2026-06-30）—— 新增 **explore 独立前置阶段**（auto-research 前置）：3 新 reference（`explore-method` / `source-priority` / `search-strategy`）+ 1 新 template（`templates/explore.md`）+ 4 处外科手术式编辑（`SKILL.md` / `plan-method` §0 / `trigger-contract` / `glossary`），把 v0.1 plan-method §0 那条「调查优先」一行纪律升级为独立、结构化、可复用的前置阶段。用 enloom 生命周期交付（并行 4 worker 蒸馏 + control 串行收口），grounded 在真实源（aolun-ground / aolun-prepare-docs / pi-sdk DAG）。下一步:enloom-side §6 衔接 → prompt-assets/evals → dogfood → 全局安装到 `~/.agents/skills/clear-mind/`。
 
+### 下一步待办（2026-07-01 · 外部 review + dogfood）
+
+来自对 enloom × clear-mind 组合的外部 review，已核实为真漂移。clear-mind 当前成熟度判断为 **CONDITIONAL**（方法论完整，但缺真实 dogfood / worked example / eval 级验证，弱于 enloom）。
+
+- [ ] **[文档·路径漂移] `explore-method.md` 的 enloom runs 路径修正** —— 现状：`explore-method.md:104` 仍写「落在 `.enloom/runs/`」，而 enloom v0.4 后实际结构是 `.enloom/<project>/runs/`（项目级命名空间）。第 49/107 行「那是 enloom 自己的 runs 目录」也是同一旧认知。修法：改成 `.enloom/<project>/runs/`，与 enloom v0.4+ 落盘契约对齐。
+- [ ] **[成熟度·dogfood] 跑一次真实提案，落 `explore.md` / `plan.md` / `review.md`，提炼 worked example** —— 现状：clear-mind 方法论强，但缺像 enloom 那样从真实 dogfood 沉淀的 worked example，也缺 trigger/decision eval 证据。修法：拿一个真实提案实跑 explore→plan→review 全流程，从结果提炼首份 worked example（参考 enloom 的 `art-lab-worked-example.md` 范式）。**建议作为独立 session 实跑**，不夹在文档任务里。
+
 **v0.1 文档层完成**（2026-06-30）—— `clear-mind-skill/SKILL.md` + `references/`（12 文件）已用 enloom 生命周期（并行 worker 蒸馏 + control 串行收口）交付,纯文档,镜像 enloom 自己的 v0.1 起点。
 
 **设计 spec**：
