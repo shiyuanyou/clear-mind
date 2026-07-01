@@ -160,6 +160,8 @@ askBQ 完整 6 模块中，C / D / F 属于 review 阶段，**plan 阶段不调�
 
 > 决策 #6 的逻辑：避免 askBQ 的 C/D/F 与 review 职责重叠。plan 输出"问对的问题 + 暴露的假设"，review 输出"裁决"。两者干净分离。
 
+> **C/D/F 的实际职责由 review 侧的三个框架承载，不复用 askBQ 格式**：C（领域拓展）→ [expansion-framework.md](expansion-framework.md)；D（领域类似）→ [analogy-framework.md](analogy-framework.md)；F（裁决种子）→ [feasibility-framework.md](feasibility-framework.md)。plan 只用 A/B/E；review 用自己的三框架，**不沿用 askBQ 的 F 格式**——这是决策 #6 的干净分离，不在此补 C/D/F 的内部定义。
+
 ---
 
 ## 5. 节奏铁律（plan 继承 askBQ 原始节奏）

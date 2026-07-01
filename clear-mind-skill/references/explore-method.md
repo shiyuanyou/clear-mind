@@ -84,17 +84,18 @@ gather 的任务：按 prepare 定下的优先级，把 4 类信源维度各收�
 
 ### 模式选择规则（先看这个）
 
-gather 走哪个模式，由调用上下文决定：
+gather 走哪个模式，由**用户显式要求**决定，不靠环境检测：
 
-- 若 explore 是 enloom lifecycle 的一部分（enloom 在场）→ **模式 A**。
-- 若 explore 独立跑 / 无 enloom → **模式 B**。
-- **不确定时：默认模式 B**（更轻）。用户可显式要求 enloom dispatch 切到模式 A。
+- **用户显式要求 enloom dispatch** → **模式 A**。
+- **其他所有情况** → **模式 B**（默认）。
+
+> 为什么不检测 `.enloom/` 存在性：那是隐性依赖 + 误判风险——别的项目残留的 `.enloom/` 目录不等于当前可调用 enloom。模式选择应是公开声明，不是暗地检测。
 
 两模式只影响"谁来收集"，不影响产出形态。
 
 ### 模式 A：enloom 模式（真 auto-research）
 
-- **触发**：enloom 在场——用户显式调用 enloom，或 clear-mind 检测到 `.enloom/` 存在且任务需要并行收集。
+- **触发**：用户显式要求 enloom dispatch（不是靠检测 `.enloom/` 存在）。
 - **机制**：`explore-prep.md` 作为 enloom 的 phase plan 输入。enloom 按 Ownership Table 派并行 worker，每个 worker 收集一个信源维度：
   - **worker-local**：Read / Grep 实读代码 / 文档 / 配置。
   - **worker-wiki**：读现有 wiki 页面（prepare 已检测存在才派）。
@@ -147,6 +148,10 @@ synthesize 把 gather 各维度的**关键发现位置索引**累积到 `explore
 
 synthesize **一次性产出完整 `explore.md`**，不中途提问（继承「看全才有想法」的节奏，见 [whole-picture-first.md](whole-picture-first.md)）。gather 阶段（无论 A / B 模式）收集完之后一次汇总，synthesize 一次成文，输出后停。
 
+### 4.4 长度建议（上下文预算自律）
+
+explore.md 建议控制在 **3000-6000 字**。这不是硬上限——explore 是材料预处理，不是完整报告；但它本质是给 plan / review「拿着真实材料下判断」做底座，材料本身要够厚，因此预算比 plan / review 略宽。这是一个**写作自律声明**，提醒 explore 只产出"材料 + 语义线索 + 信息充分度判断"，不要越界展开成方案结论（那是 plan / review 的事）。若实际产出超过此区间，在 `explore.md` 开头加一行 **Reading Budget**（声明预估阅读时间 + 超长理由），让下游 plan / review 先知道这份前置材料的注意力成本——这对标 enloom Review Budget 的精神：**先声明成本，再产出**。
+
 ---
 
 ## 5. 输出契约（explore.md 应包含什么）
@@ -161,6 +166,8 @@ synthesize **一次性产出完整 `explore.md`**，不中途提问（继承「�
 6. **不确定项标注** —— 凡信息不足以判断的，单列标"可能 / 待确认 / 不足以判断"，把判断权交回下游。
 
 输出后停。不中途问用户，不闲聊，不解释流程。explore 不给任何方案结论——读完 `explore.md`，用户决定是否进 plan，plan 决定是否进 review。
+
+> **出口闸门（C1 落盘纪律）**：synthesize 完成后，确认 `explore.md` 已落在 `.clear-mind/<created>-<project>/explore.md`（文件存在性自检，一行：`[gate] explore.md exists? → yes`）。缺→补落盘，不能停在上下文里。若 prepare / gather 有中间产物（`explore-prep.md` / `gather-summary.md`），同为可选检查项。这是 explore 阶段唯一的机械闸门——轻量，但堵住"跑完 explore 一次磁盘不碰"的失败模式。
 
 ---
 

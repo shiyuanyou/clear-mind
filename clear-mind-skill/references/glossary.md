@@ -58,6 +58,16 @@
 | **一次性输出 / one-shot** | plan/review 在同一回合产出完整分析并落盘,不中途提问。看全才有想法。 |
 | **看全才有想法** | Clear-Mind 的节奏立场,明确反对"一次一问"(superpowers brainstorming 风格)。 |
 
+## 落盘 / 预算 / 诚实盲区术语
+
+| 术语 | 含义 |
+|------|------|
+| **Landing Discipline / 落盘纪律** | 定义产物**何时必须存在于磁盘**,而非只定义产物存在。clear-mind 的轻量版只 4 个闸门(explore 出口 / plan 出口 / plan 入口读 explore / review 出口),对标 enloom Landing Contract 但不引入完整 Health Check。见 SKILL.md Landing Discipline 段。 |
+| **Gate / 闸门** | 阶段入口 / 出口的机械检查(文件存在性、verdict 三态之一、reframing 非空)。轻量自检:agent 每阶段入口检查前段出口产物是否存在,缺→回退。不是 enloom 那种全 7 Stage 的重型机制。 |
+| **Reading Budget / 阅读预算** | plan/review/explore 产出超建议字数时,在开头声明的预估阅读成本行。写作自律声明(对标 enloom Review Budget),非硬上限。建议范围:plan 2000-4000 / review 2000-5000 / explore 3000-6000 字。 |
+| **Uncertain Items Summary / 不确定项摘要** | plan/review/explore 模板顶部的导航段(≤5 行),列出全文 uncertain 标注并指向具体章节。让用户/下游先判断这份产出的可靠性,再决定是否深入。 |
+| **Honest Limitations / 诚实盲区** | clear-mind 在单 agent 环境下"自身机制无法保证"的可靠性属性声明。三项:角色隔离靠声明(非执行隔离)/ 一次性输出无修正循环 / 不验证下游是否读了产出。见 [honest-limitations.md](honest-limitations.md)。读任何一份裁决前先读它——它告诉你哪些维度是"自律维持"的,而非"系统保证"的。 |
+
 ## 不要混用的词
 
 - 不要把「Stage 1 / Stage 2」叫「plan 阶段 / review 阶段」以外的东西 —— 内部统称两阶段。

@@ -100,6 +100,7 @@ Read these on demand — do not load them all into context at once:
 
 **Vocabulary & templates:**
 - [references/glossary.md](references/glossary.md) — fixed terminology.
+- [references/honest-limitations.md](references/honest-limitations.md) — clear-mind's honest blind spots (role isolation / one-shot output / downstream-read). Read this before trusting any verdict.
 - [references/templates/explore.md](references/templates/explore.md) — explore output template (3 sections + clues + sufficiency).
 - [references/templates/plan.md](references/templates/plan.md) — Stage 1 output template.
 - [references/templates/review.md](references/templates/review.md) — Stage 2 output template (incl. Handoff section).
@@ -122,6 +123,22 @@ Clear-Mind writes its working files under a hidden `.clear-mind/` directory, org
 - Matches the incubator principle: projects independent, file-system-is-interface.
 
 For first use, create `.clear-mind/<today>-<shortName>/` and write `plan.md` (Stage 1) / `review.md` (Stage 2).
+
+## Landing Discipline
+
+Templates and stages define *what* artifacts exist; Landing Discipline defines *when they must exist on disk*. It exists because an agent can otherwise "run" both stages without touching disk once — every analysis lives only in context and vanishes at session end. This mirrors the failure mode Enloom's own Landing Contract was built to close. Clear-Mind uses a **lightweight 4-gate version**, not Enloom's full 7-stage mechanism.
+
+| Stage | Entry gate | Exit gate |
+|-------|-----------|-----------|
+| **explore** *(optional)* | none (or user-explicit trigger) | `explore.md` exists |
+| **plan** | if `explore.md` exists → **must read it first** (entry hard condition) | `plan.md` exists |
+| **review** | `plan.md` exists (skip if running review standalone) | `review.md` exists + verdict is one of WORTH-IT / CONDITIONAL / KILL-OR-REFRAME + **if KILL-OR-REFRAME, reframing section non-empty (≥1 sentence)** |
+
+Execution rules (lightweight, not a full Health Check):
+- **Agent self-check**: at each stage's entry, confirm the prior stage's exit artifact file exists. Missing → fall back.
+- **Lightweight self-check line**: between stages, add one line (e.g. `[gate] plan.md exists? → yes`). This does **not** introduce a full Health Check section (that is Enloom's heavy mechanism; Clear-Mind does not need it).
+
+See [references/plan-method.md §0](references/plan-method.md) (entry gate), [references/review-method.md §4.3](references/review-method.md) (KILL exit gate), [references/explore-method.md §5](references/explore-method.md) (explore exit gate) for the per-stage detail. For clear-mind's honest blind spots around these file gates, see [references/honest-limitations.md](references/honest-limitations.md).
 
 ## Can chain or stop
 

@@ -35,7 +35,7 @@ explore 是 plan/review 之前的**可选前置阶段**(phase -2),把 plan-metho
 - **诉求指向一个已有代码库/文档/配置** —— 有真实一手材料可读,explore 的 gather 阶段能实读(Read/Grep)而非凭印象。
 - **信息明显不足** —— 现有材料几乎缺失,主要得靠 LLM 印象或零散 Web 搜索补,需要先做一轮结构化收集再进 plan。
 
-> explore 不做裁决,只产「材料 + 语义线索 + 信息充分度判断」(充分/部分/不足),不给 WORTH-IT/KILL。详见 [explore-method.md](explore-method.md)。enloom 在场时可借 enloom dispatch 派并行 worker 做真 auto-research;无 enloom 时当前 agent 内联降级收集,两模式产同一份 `explore.md`。
+> explore 不做裁决,只产「材料 + 语义线索 + 信息充分度判断」(充分/部分/不足),不给 WORTH-IT/KILL。详见 [explore-method.md](explore-method.md)。explore 的 gather 有两种模式(模式 A 借 enloom dispatch 并行收集 / 模式 B 内联降级),**默认模式 B**;仅当**用户显式要求 enloom dispatch** 时切到模式 A——不靠检测 `.enloom/` 存在性来判定(那是隐性依赖 + 误判风险:别的项目残留的 `.enloom/` 不等于当前可调用)。两模式产同一份 `explore.md`。
 
 ## 与 First Move 的关系
 
