@@ -14,7 +14,7 @@ The skill does not provide a scheduler, CLI, or resident agent. It gives the age
 1. Run the [trigger check](references/trigger-contract.md) before producing any output.
 2. If the result is `direct`, finish the user task normally and exit Clear-Mind.
 3. If the result is `light` (only one trigger, ambiguous), ask the one clarifying question — *「你要的是怎么成事，还是先想清楚要不要做、做哪个？」* — lightweight, no files.
-4. If the result is `clear-mind`, enter the stage flow: **(optional)** `explore` → Stage 1 `plan` (诉求 + 第一性原理 + askBQ) → Stage 2 `review` (可行性 + 他山之石 + 拓展 → 三态裁决).
+4. If the result is `clear-mind`, first assess **information sufficiency**: read key files, judge whether the core facts are already clear. If the answer is transparent (full pipeline would produce no meaningful cognitive increment), downgrade to a **condensed verdict** (3-8 lines, one-line rationale, written to `.clear-mind/<proj>/verdict.md`) — skip explore/plan/review. Otherwise, enter the stage flow: **(optional)** `explore` → Stage 1 `plan` (诉求 + 第一性原理 + askBQ) → Stage 2 `review` (可行性 + 他山之石 + 拓展 → 三态裁决).
    - **explore is an optional pre-phase** — run it when the [explore triggers](references/trigger-contract.md#explore-触发条件可选前置阶段) hit (unfamiliar domain / request points at a real codebase / information is obviously thin). It pre-processes multi-source material into `explore.md` so plan judges from real material, not training impressions. Skip it and plan falls back to an inline minimal investigation (v0.1 compatible). See [references/explore-method.md](references/explore-method.md).
 
 ## The Stages
@@ -104,7 +104,9 @@ Read these on demand — do not load them all into context at once:
 - [references/templates/explore.md](references/templates/explore.md) — explore output template (3 sections + clues + sufficiency).
 - [references/templates/plan.md](references/templates/plan.md) — Stage 1 output template.
 - [references/templates/review.md](references/templates/review.md) — Stage 2 output template (incl. Handoff section).
+- [references/templates/verdict.md](references/templates/verdict.md) — condensed verdict template (adaptive short-circuit, information-sufficient).
 - [references/templates/project-entry.md](references/templates/project-entry.md) — optional lightweight entry table.
+- [references/examples/clear-mind-self-dogfood.md](references/examples/clear-mind-self-dogfood.md) — worked example (clear-mind applied to itself, two rounds, three lessons).
 
 ## File Protocol
 
@@ -147,3 +149,4 @@ See [references/plan-method.md §0](references/plan-method.md) (entry gate), [re
 - Stop after plan (only needed demand clarification).
 - Run explore alone (just produce material + sufficiency, no plan/review).
 - Run review only on an existing proposal (skip plan).
+- **Condensed verdict**: when information is already sufficient, skip all stages and write a 3-8 line verdict to `verdict.md` (see [trigger-contract.md](references/trigger-contract.md) "自适应短路").

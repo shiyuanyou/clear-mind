@@ -14,18 +14,36 @@ Clear-Mind 是 [Enloom](../enloom/) 的**可选前置阶段（phase -1）**。En
 
 ## Status · 状态
 
-**v0.2 explore 阶段完成**（2026-06-30）—— 新增 **explore 独立前置阶段**（auto-research 前置）：3 新 reference（`explore-method` / `source-priority` / `search-strategy`）+ 1 新 template（`templates/explore.md`）+ 4 处外科手术式编辑（`SKILL.md` / `plan-method` §0 / `trigger-contract` / `glossary`），把 v0.1 plan-method §0 那条「调查优先」一行纪律升级为独立、结构化、可复用的前置阶段。用 enloom 生命周期交付（并行 4 worker 蒸馏 + control 串行收口），grounded 在真实源（aolun-ground / aolun-prepare-docs / pi-sdk DAG）。下一步:enloom-side §6 衔接 → prompt-assets/evals → dogfood → 全局安装到 `~/.agents/skills/clear-mind/`。
+**v0.3 优化阶段完成**（2026-07-01）—— 基于 dev-wiki 160 页面交叉评估，8+2 条局限经评审裁决后，6 项结构性改进已落地到安装 skill 包（C1 落盘闸门 / X2 诚实盲区 / C4 不确定项摘要 / C8 上下文预算 / C6 模式简化 / Glossary 同步）。Changelog 见 [design/2026-07-01-clear-mind-v0.3-optimization-design.md](design/2026-07-01-clear-mind-v0.3-optimization-design.md)。**v0.2 explore 阶段**（2026-06-30）新增 explore 独立前置阶段，3 新 reference + 1 新 template + 4 处编辑，用 enloom 生命周期交付。下一步:方案 A+B 落地 → dogfood → prompt-assets/evals → 全局安装。
 
-### 下一步待办（2026-07-01 · 外部 review + dogfood）
+### v0.3 优化（2026-07-01 · 基于 dev-wiki 交叉评估 + 外部 review）
 
-来自对 enloom × clear-mind 组合的外部 review，已核实为真漂移。clear-mind 当前成熟度判断为 **CONDITIONAL**（方法论完整，但缺真实 dogfood / worked example / eval 级验证，弱于 enloom）。
+**v0.3 已完成** —— 6 项结构性改进已落地到安装的 skill 包：
+- ✅ C1 · 落盘闸门（Landing Discipline）—— 修复 enloom v0.3 同款 bug（agent 可一次磁盘不碰声称完成）
+- ✅ X2 · honest-limitations.md 盲区声明（角色隔离 / 一次性输出 / 下游不读）
+- ✅ C4 · 不确定项摘要（Uncertain Items Summary）—— 三份模板顶部导航
+- ✅ C8 · 上下文预算自律（Reading Budget）—— 三份模板 + 三份 method
+- ✅ C6 · explore 模式选择简化（用户显式要求 → A，其他 → B）
+- ✅ Glossary 术语同步（Landing Discipline / Gate / Reading Budget / Honest Limitations）
 
-- [ ] **[文档·路径漂移] `explore-method.md` 的 enloom runs 路径修正** —— 现状：`explore-method.md:104` 仍写「落在 `.enloom/runs/`」，而 enloom v0.4 后实际结构是 `.enloom/<project>/runs/`（项目级命名空间）。第 49/107 行「那是 enloom 自己的 runs 目录」也是同一旧认知。修法：改成 `.enloom/<project>/runs/`，与 enloom v0.4+ 落盘契约对齐。
-- [ ] **[成熟度·dogfood] 跑一次真实提案，落 `explore.md` / `plan.md` / `review.md`，提炼 worked example** —— 现状：clear-mind 方法论强，但缺像 enloom 那样从真实 dogfood 沉淀的 worked example，也缺 trigger/decision eval 证据。修法：拿一个真实提案实跑 explore→plan→review 全流程，从结果提炼首份 worked example（参考 enloom 的 `art-lab-worked-example.md` 范式）。**建议作为独立 session 实跑**，不夹在文档任务里。
+**v0.4 已完成（2026-07-01）** —— 自 dogfood 暴露了"废话文学"和"askBQ 方向未推进"两个痛点，先跑 clear-mind self-review（`.clear-mind/2026-07-01-clear-mind-self/` 完整 explore/plan/review），再调研 superpowers 等 5 个来源，裁定两项轻量优化（方案 A+B）：自适应短路 + askBQ 方向推演。用 enloom 生命周期交付（3/3 worker PASS），已落地到 `clear-mind-skill/`。
+
+**v0.5 设计锁定（2026-07-01）** —— 基于 dogfood 暴露的第三个痛点（单窗口认知污染），经过两轮 clear-mind self-review（askBQ 合并 + sub-agent 隔离），锁定两条核心架构变更：
+1. **askBQ 全模块合并**：推翻决策 #6，C/D/F 从 review 移回 plan，一次输出完整 A-F
+2. **sub-agent 上下文隔离**：每个 askBQ 模块由独立 sub-agent 运行，不同术语体系编写 prompt 以最大化 MoE routing 多样性，主窗口只做编排与装配
+
+设计 spec：[design/2026-07-01-clear-mind-v0.5-subagent-design.md](design/2026-07-01-clear-mind-v0.5-subagent-design.md)（10 条锁定决策 / 两阶段交付 / MoE-aware prompt 规范）。**下一步：Phase 1 建 B+D 角色跑对照实验，验证隔离价值。**
+
+**剩余待办**：
+- [x] **[worked example] 提炼范式案例** —— `clear-mind-skill/references/examples/clear-mind-self-dogfood.md`
+- [ ] **[v0.5 Phase 1] 建 B/D 两个最高杠杆角色 + 对照实验** —— 见 v0.5 spec §8
+- [ ] **[方案 C] 假设确认门** —— 等有使用信号后再裁决
 
 **v0.1 文档层完成**（2026-06-30）—— `clear-mind-skill/SKILL.md` + `references/`（12 文件）已用 enloom 生命周期（并行 worker 蒸馏 + control 串行收口）交付,纯文档,镜像 enloom 自己的 v0.1 起点。
 
 **设计 spec**：
+- v0.5 sub-agent：[design/2026-07-01-clear-mind-v0.5-subagent-design.md](design/2026-07-01-clear-mind-v0.5-subagent-design.md)（§3 十决策锁定 / §5 MoE-aware prompt 规范 / §8 两阶段交付）。
+- v0.3 优化：[design/2026-07-01-clear-mind-v0.3-optimization-design.md](design/2026-07-01-clear-mind-v0.3-optimization-design.md)（8+2 局限诊断 / 评审裁决 / 优先级表）。
 - v0.2 explore：[design/2026-06-30-clear-mind-v0.2-explore-design.md](design/2026-06-30-clear-mind-v0.2-explore-design.md)（§3 八决策锁定 / §13 自审通过）。
 - v0.1：[design/2026-06-30-clear-mind-v0.1-design.md](design/2026-06-30-clear-mind-v0.1-design.md)（含完整的锁定决策栈、技能包结构、透镜归属、哲学底色、reading list、TDD 起步法）。
 

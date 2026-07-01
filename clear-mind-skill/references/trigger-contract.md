@@ -45,6 +45,18 @@ explore 是 plan/review 之前的**可选前置阶段**(phase -2),把 plan-metho
 - `light` → 不落文件,给短判断 / 问一个问题。
 - `clear-mind` → 进入阶段流;explore 是 plan 前的**可选前置**(命中上节触发点则先跑 explore 产 `explore.md`,否则跳过)→ Stage 1 plan → Stage 2 review。
 
+### clear-mind 分支内的自适应短路
+
+进入 `clear-mind` 后、跑 explore/plan 之前，先做一次**轻量信息充分度判断**（不落中间文件）：
+
+- 读诉求指向的关键文件（如果存在），判断核心事实是否已明确。
+- **如果信息充分** —— 诉求的答案已经透明，跑全流程不会产生有意义的认知增量 → 降级为 **condensed verdict**：直接输出 3-8 行裁决 + 一句话理由，落 `.clear-mind/<proj>/verdict.md`。不跑 explore/plan/review。
+- **如果信息部分或不足** —— 正常进入阶段流（explore → plan → review）。
+
+判断标准：**全量输出的认知增量 > 输出自身的成本**。若答案已可在一屏内说清，就不该展开成三份文件。
+
+> short-circuit 不是否定 clear-mind 的价值，而是承认它只在信息不足时增值。「不跑自己，也是一种有效裁决。」
+
 ## 与执行编排(enloom 等)的边界
 
 Clear-Mind 是**可选前置阶段(phase -1)**,不是硬闸门:

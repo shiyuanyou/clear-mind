@@ -46,7 +46,7 @@ explore 内部（三阶段）：
   synthesize  →  结合知识库 orient + 语义线索累积 + 信息充分度判断                  →  explore.md ★
 ```
 
-三段的产物全部落在 `.clear-mind/<created>-<project>/` 下（不在 `.enloom/`，那是 enloom 自己的 runs 目录）。下游 plan / review 只读最终的 `explore.md`；中间产物 `explore-prep.md` / `gather-summary.md` 供 explore 自己衔接与可追溯。
+三段的产物全部落在 `.clear-mind/<created>-<project>/` 下（不在 `.enloom/`，那是 enloom 自己的项目目录，enloom v0.4+ 实际 runs 在 `.enloom/<project>/runs/`）。下游 plan / review 只读最终的 `explore.md`；中间产物 `explore-prep.md` / `gather-summary.md` 供 explore 自己衔接与可追溯。
 
 ---
 
@@ -101,10 +101,10 @@ gather 走哪个模式，由**用户显式要求**决定，不靠环境检测：
   - **worker-wiki**：读现有 wiki 页面（prepare 已检测存在才派）。
   - **worker-web**：WebSearch / WebFetch，配独立验证。
   - **worker-llm**：LLM 内置领域知识（仅补充，不作判断依据）。
-- 各 worker 写自己的 `output.md` + `report.md`，落在 `.enloom/runs/`（那是 enloom 的目录）；最终汇总成 `gather-summary.md`，落 `.clear-mind/`。
+- 各 worker 写自己的 `output.md` + `report.md`，落在 `.enloom/<project>/runs/`（那是 enloom 的项目 runs 目录）；最终汇总成 `gather-summary.md`，落 `.clear-mind/`。
 - 借 pi-sdk auto-research DAG 的「cheap-gather / quality-analyze」精神：**收集阶段用快 / 便宜的并行**，把质量模型的预算留给下游 plan / review 的分析。
 
-> explore 不侵入 enloom 内部，只读它的产物文件、只产自己的 `.clear-mind/` 文件。enloom 的 runs 留在 `.enloom/`，explore 把汇总引用 / copy 到 `.clear-mind/`。
+> explore 不侵入 enloom 内部，只读它的产物文件、只产自己的 `.clear-mind/` 文件。enloom 的 runs 留在 `.enloom/<project>/runs/`，explore 把汇总引用 / copy 到 `.clear-mind/`。
 
 ### 模式 B：内联模式（降级但可用）
 
