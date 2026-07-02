@@ -1,6 +1,6 @@
 # Review Method (Stage 2)
 
-Stage 2 是 clear-mind 的**裁决阶段**。它接到 Stage 1(plan.md)产出的已澄清诉求与方案,对其做独立的工程可行性、他山之石、拓展分析,最后落成一个三态裁决,写入 review.md。
+Stage 2 是 clear-mind 的**裁决阶段**。它接到 Stage 1(plan.md)产出的已澄清诉求与完整结论（v0.5 起 plan 输出 A-F 全模块），对 plan 的结论做**二次验证/应力测试**——边界验证、假类比猎杀、主要矛盾识别，最后落成一个三态裁决,写入 review.md。
 
 > 这是 review-side 的总方法论文档。三块具体框架分别见 [feasibility-framework.md](feasibility-framework.md)、[analogy-framework.md](analogy-framework.md)、[expansion-framework.md](expansion-framework.md)。
 
@@ -17,11 +17,12 @@ Stage 2 是 clear-mind 的**裁决阶段**。它接到 Stage 1(plan.md)产出的
 
 **输出**:review.md,以一个**三态裁决**收尾。
 
-## 2. 与 Stage 1 的边界(不重叠)
+## 2. 与 Stage 1 的边界（v0.5：二次验证，不再独立裁决）
 
-- Stage 1 解决"诉求到底要什么、真正的问题是什么";Stage 2 解决"这个方案在真实世界值不值得做"。
-- **Stage 2 独立编写**——不复用、不照搬 askBQ 的 C/D/F 模块(领域拓展问题 / 领域类似问题 / 简单结论+评分)。裁决种子由 Stage 2 自己产出。原因:askBQ 的 C/D/F 与 review 的"可行性+他山+拓展+裁决"职责重叠,合并会造成两套结构打架。
-- Stage 2 可以引用 plan.md 的结论(尤其是已确认的主要约束),但不依赖 askBQ 的模块格式。
+- Stage 1（plan）输出 A-F 完整结论，包括领域拓展（C）、领域类似（D）、有限结论+评分（F）。plan 已给出"问对的问题 + 初步结论"。
+- **Stage 2 做二次验证/应力测试**——不对 plan 的结论复读，而是对它做边界验证：plan 说"这个类比成立"，review 问"条件 3 对齐了吗"；plan 说"最小 MVP 是 X"，review 问"X 在这个工程约束下会不会先散架"。review 的三框架（可行性 / 他山之石 / 拓展）现在是**验证 plan 结论的工具**，不再是从零开始的独立裁决。
+- **三态裁决仍是 review 的出口**，但它现在是对 plan 结论做应力测试后的裁决，不是首次判断。这避免了 review 沦为 plan 的复读机——review 的增量在于"指出 plan 结论在哪里站不住、在哪里需要加条件"。
+- Stage 2 引用 plan.md 的结论作为验证对象（尤其是 plan 的 F 模块结论和 B.3 方向推演），对它们逐条做应力测试。
 
 ## 3. 一次性输出节奏
 

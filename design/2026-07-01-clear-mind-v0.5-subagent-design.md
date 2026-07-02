@@ -1,10 +1,29 @@
 # Clear-Mind v0.5 设计规格 —— 单 pass 输出 + sub-agent 上下文隔离
 
-日期：2026-07-01
+日期：2026-07-01（2026-07-02 修订）
 版本：v0.5 spec（设计锁定，待实现）
 状态：两轮 clear-mind self-review 完成（askBQ 合并 + sub-agent 隔离），决策栈锁定
 
 > **修订记录**：v0.5 设计源于 dogfood 暴露的三个痛点（废话文学 / askBQ 方向空洞 / 单窗口认知污染），经过两轮 clear-mind self-review 裁决（WORTH-IT × 2），最终锁定为两条核心架构变更。详细裁决见 `.clear-mind/2026-07-01-v0.5-askbq-merge/` 和 `.clear-mind/2026-07-01-v0.5-subagent-isolation/`。
+
+---
+
+## §0.5 2026-07-02 裁决修订（sub-agent 方向收窄）
+
+> **触发**：2026-07-02 第三轮 clear-mink review（`.clear-mind/2026-07-02-clear-mind-todo-rethink/review.md`，CONDITIONAL）对 sub-agent 方向做了进一步收窄，本 spec 的部分决策需按此裁决降级标注。
+
+**修订要点**：
+
+| 原决策 | 2026-07-02 裁决后状态 | 影响 |
+|---|---|---|
+| D4（review 三框架 sub-agent 全量化，Phase 2） | **推迟**——本轮裁决要求 sub-agent 单独立项，MEP 3 只在 MEP 0-2（SSOT 对齐 + A-F 合并 dogfood）通过后才考虑 | §3 D4、§4.1 Phase 2、§8 Phase 2 交付清单不再预设全 9 角色 |
+| §5 MoE 术语多样性（D5 锁定不可偏离） | **未背书**——2026-07-02 裁决未提及 MoE，不作为当前硬约束 | §5 整章标注为"待 dogfood 验证"，不作为 Phase 1 前置 |
+| §8 Phase 1 交付（B+D 两角色 + 对照实验） | **保留**，但与 2026-07-02 MEP 3 对齐：先做 SSOT 对齐（MEP 0）+ A-F 合并（MEP 1）+ 同题 dogfood（MEP 2），sub-agent 实验在其后 | §8 Phase 1 前置条件增加 |
+| 全 9 角色 prompt-assets（§4.2） | **不预设**——规模以 dogfood 结果为准，可能只保留 2-3 个高杠杆角色 | §4.2 目录树标注为"目标态，非当前交付" |
+
+**推进顺序（2026-07-02 锁定）**：MEP 0 SSOT 对齐 → MEP 1 A-F 合并 + review 重定义 → MEP 2 同题 dogfood → MEP 3 sub-agent 2-3 角色实验（条件通过后）。跳过顺序则高风险。
+
+> 下文 §1-§10 保留原始 2026-07-01 内容，读者需结合本节修订标注理解。
 
 ---
 

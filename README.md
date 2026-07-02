@@ -3,7 +3,7 @@
 > A pre-stage clarification + solution-adjudication skill that sits *before* Enloom.
 > enloom 的前置阶段——澄清真正诉求 + 裁决方案值不值得做。
 
-Clear-Mind is an **optional phase -1** that runs before [Enloom](../enloom/). Where Enloom orchestrates *how to execute complex work well*, Clear-Mind decides *whether the work is worth doing at all and in which direction*——before any commitment. It is one skill with two internal stages: `plan`（诉求 / 第一性原理 / askBQ）→ `review`（可行性 / 他山之石 / 拓展 → 三态裁决）.
+Clear-Mind is an **optional phase -1** that runs before [Enloom](../enloom/). Where Enloom orchestrates *how to execute complex work well*, Clear-Mind decides *whether the work is worth doing at all and in which direction*——before any commitment. It is one skill with two internal stages: `plan`（诉求 / 第一性原理 / askBQ A-F）→ `review`（可行性 / 他山之石 / 拓展 → 三态裁决，二次验证）.
 
 Clear-Mind 是 [Enloom](../enloom/) 的**可选前置阶段（phase -1）**。Enloom 解决"怎么把复杂活儿做扎实",Clear-Mind 解决"在动手前,这事到底要不要做、做哪个方向"。一个 skill,内部 `plan → review` 两阶段,产出落盘到 `.clear-mind/<project>/`,通过文件约定被 enloom 的 Orient 自然读入。
 
@@ -14,32 +14,39 @@ Clear-Mind 是 [Enloom](../enloom/) 的**可选前置阶段（phase -1）**。En
 
 ## Status · 状态
 
-**v0.3 优化阶段完成**（2026-07-01）—— 基于 dev-wiki 160 页面交叉评估，8+2 条局限经评审裁决后，6 项结构性改进已落地到安装 skill 包（C1 落盘闸门 / X2 诚实盲区 / C4 不确定项摘要 / C8 上下文预算 / C6 模式简化 / Glossary 同步）。Changelog 见 [design/2026-07-01-clear-mind-v0.3-optimization-design.md](design/2026-07-01-clear-mind-v0.3-optimization-design.md)。**v0.2 explore 阶段**（2026-06-30）新增 explore 独立前置阶段，3 新 reference + 1 新 template + 4 处编辑，用 enloom 生命周期交付。下一步:方案 A+B 落地 → dogfood → prompt-assets/evals → 全局安装。
+**v0.5 SSOT 对齐 + dogfood 通过**（2026-07-02）—— askBQ A-F 合并（决策 #6 推翻）+ review 重定义为二次验证/应力测试，已落地到 skill 包（9 文件编辑）。用 animist-agents 真实题目跑了一轮完整 `explore → plan(A-F) → review(二次验证)` dogfood，验证：plan 拼读成本下降（A-F 单文件）、review 不复读（产出 plan 没有的增量）。详见 `.clear-mind/2026-07-02-clear-mind-todo-rethink/review.md`（CONDITIONAL 裁决）和 `../animist-agents/.clear-mind/2026-07-02-animist-dogfood/`（dogfood 产物）。
 
-### v0.3 优化（2026-07-01 · 基于 dev-wiki 交叉评估 + 外部 review）
+### v0.5 SSOT 对齐（2026-07-02 · MEP 0+1+2）
 
-**v0.3 已完成** —— 6 项结构性改进已落地到安装的 skill 包：
-- ✅ C1 · 落盘闸门（Landing Discipline）—— 修复 enloom v0.3 同款 bug（agent 可一次磁盘不碰声称完成）
-- ✅ X2 · honest-limitations.md 盲区声明（角色隔离 / 一次性输出 / 下游不读）
-- ✅ C4 · 不确定项摘要（Uncertain Items Summary）—— 三份模板顶部导航
-- ✅ C8 · 上下文预算自律（Reading Budget）—— 三份模板 + 三份 method
-- ✅ C6 · explore 模式选择简化（用户显式要求 → A，其他 → B）
-- ✅ Glossary 术语同步（Landing Discipline / Gate / Reading Budget / Honest Limitations）
+**v0.5 D1/D2 已落地** —— 基于 2026-07-02 review（CONDITIONAL）的硬条件 H1，先重建 SSOT 再做功能方向：
+- ✅ **MEP 0 SSOT 对齐审计** —— 三层漂移识别（installed skill 停 v0.4 / v0.5 spec 超前 / 术语不一致），10 个冲突点定位
+- ✅ **MEP 1 A-F 合并 + review 重定义** —— 9 文件编辑落地：plan 输出全 A-F、review 改为二次验证/应力测试、决策 #6 标记推翻但保留溯源、honest-limitations X.1 重写、self-dogfood example 加 v0.4 历史标注、v0.5 spec 加 2026-07-02 修订（收窄 sub-agent 范围）
+- ✅ **MEP 2 同题 dogfood** —— animist-agents 真实题目跑完整流程，验证 A-F 拼读成本下降 + review 二次验证不复读
 
-**v0.4 已完成（2026-07-01）** —— 自 dogfood 暴露了"废话文学"和"askBQ 方向未推进"两个痛点，先跑 clear-mind self-review（`.clear-mind/2026-07-01-clear-mind-self/` 完整 explore/plan/review），再调研 superpowers 等 5 个来源，裁定两项轻量优化（方案 A+B）：自适应短路 + askBQ 方向推演。用 enloom 生命周期交付（3/3 worker PASS），已落地到 `clear-mind-skill/`。
+**grep 闸门通过**：v0.4 的「plan 只用 A/B/E」「review 独立编写」作为当前规则零命中；A-F / 二次验证正向声明覆盖 8 文件。
 
-**v0.5 设计锁定（2026-07-01）** —— 基于 dogfood 暴露的第三个痛点（单窗口认知污染），经过两轮 clear-mind self-review（askBQ 合并 + sub-agent 隔离），锁定两条核心架构变更：
-1. **askBQ 全模块合并**：推翻决策 #6，C/D/F 从 review 移回 plan，一次输出完整 A-F
-2. **sub-agent 上下文隔离**：每个 askBQ 模块由独立 sub-agent 运行，不同术语体系编写 prompt 以最大化 MoE routing 多样性，主窗口只做编排与装配
+### v0.5 设计（2026-07-01 锁定，2026-07-02 修订）
 
-设计 spec：[design/2026-07-01-clear-mind-v0.5-subagent-design.md](design/2026-07-01-clear-mind-v0.5-subagent-design.md)（10 条锁定决策 / 两阶段交付 / MoE-aware prompt 规范）。**下一步：Phase 1 建 B+D 角色跑对照实验，验证隔离价值。**
+基于 dogfood 暴露的三个痛点（废话文学 / askBQ 方向空洞 / 单窗口认知污染），经两轮 self-review 锁定两条核心架构变更：
+
+1. **askBQ 全模块合并**（D1/D2，已落地）—— 推翻决策 #6，C/D/F 从 review 移回 plan，一次输出完整 A-F；review 改为二次验证/应力测试
+2. **sub-agent 上下文隔离**（D3-D10，**条件性推进**）—— 2026-07-02 裁决收窄：只先做 2-3 个高杠杆角色（B question-optimizer / D analogy-mapper），不预设全 9 角色；MoE 术语多样性未背书，待 dogfood。前置条件：MEP 0-2 通过（已满足）
+
+设计 spec：[design/2026-07-01-clear-mind-v0.5-subagent-design.md](design/2026-07-01-clear-mind-v0.5-subagent-design.md)（含 §0.5 2026-07-02 裁决修订）。
 
 **剩余待办**：
-- [x] **[worked example] 提炼范式案例** —— `clear-mind-skill/references/examples/clear-mind-self-dogfood.md`
-- [ ] **[v0.5 Phase 1] 建 B/D 两个最高杠杆角色 + 对照实验** —— 见 v0.5 spec §8
+- [x] **[MEP 0] SSOT 对齐审计** —— 三层漂移识别完成
+- [x] **[MEP 1] A-F 合并 + review 重定义** —— 9 文件编辑落地
+- [x] **[MEP 2] 同题 dogfood** —— animist-agents 验证通过
+- [ ] **[MEP 3] sub-agent 2-3 角色实验** —— 条件通过后：建 B/D 角色 + state packet + 对照实验（见 v0.5 spec §8 Phase 1）
 - [ ] **[方案 C] 假设确认门** —— 等有使用信号后再裁决
 
-**v0.1 文档层完成**（2026-06-30）—— `clear-mind-skill/SKILL.md` + `references/`（12 文件）已用 enloom 生命周期（并行 worker 蒸馏 + control 串行收口）交付,纯文档,镜像 enloom 自己的 v0.1 起点。
+### 历史版本
+
+- **v0.4**（2026-07-01）：自适应短路 + askBQ 方向推演
+- **v0.3**（2026-07-01）：落盘闸门 / 诚实盲区 / 不确定项摘要 / 上下文预算 / 模式简化 / Glossary 同步
+- **v0.2**（2026-06-30）：explore 独立前置阶段
+- **v0.1**（2026-06-30）：文档层完成
 
 **设计 spec**：
 - v0.5 sub-agent：[design/2026-07-01-clear-mind-v0.5-subagent-design.md](design/2026-07-01-clear-mind-v0.5-subagent-design.md)（§3 十决策锁定 / §5 MoE-aware prompt 规范 / §8 两阶段交付）。
@@ -63,14 +70,14 @@ explore 内部(三阶段,镜像 auto-research DAG):
   gather   → 双模式收集 4 信源(enloom 并行 / 内联降级)            →  gather-summary.md
   synthesize → 结合知识库 orient + 语义线索 + 信息充分度判断       →  explore.md ★
 
-Stage 1 · plan    →  诉求 + 第一性原理 + askBQ     →  .clear-mind/<proj>/plan.md
-Stage 2 · review  →  可行性 + 他山之石 + 拓展       →  .clear-mind/<proj>/review.md
-                                                       (三态裁决: WORTH-IT / CONDITIONAL / KILL-OR-REFRAME)
+Stage 1 · plan    →  诉求 + 第一性原理 + askBQ(A-F)  →  .clear-mind/<proj>/plan.md
+Stage 2 · review  →  可行性 + 他山之石 + 拓展         →  .clear-mind/<proj>/review.md
+                  (对 plan 结论做二次验证/应力测试 → 三态裁决: WORTH-IT / CONDITIONAL / KILL-OR-REFRAME)
 ```
 
-- **explore**（可选前置）：在 plan/review 之前预处理多源材料（本地一手 / 现有 wiki / Web / LLM 内置），产出 `explore.md` 让下游「拿着真实材料而非训练印象」下判断。**不做裁决**，只产材料 + 语义线索 + 信息充分度（充分/部分/不足）。不跑时 plan 内联做最小调查（v0.1 兼容）。
-- **plan**：一次性输出完整的诉求剖析 + 优化问题 + 隐含假设（askBQ 引擎），不中途打断用户;输出后用户补充细节、多维度选择。
-- **review**：一次性输出可行性（4 维工程框架）+ 他山之石（3 条件结构相似性闸门）+ 拓展（最小有效实践 MEP）,以三态裁决收尾。
+- **explore**（可选前置）：在 plan/review 之前预处理多源材料（本地一手 / 现有 wiki / Web / LLM 内置），产出 `explore.md` 让下游「拿着真实材料而非训练印象」下判断。**不做裁决**，只产材料 + 语义线索 + 充分度（充分/部分/不足）。不跑时 plan 内联做最小调查（v0.1 兼容）。
+- **plan**：一次性输出完整 askBQ A-F 六模块（诉求剖析 / 优化问题 / 领域拓展 / 领域类似 / 隐含假设 / 结论评分），不中途打断用户;输出后用户补充细节、多维度选择。v0.5 起 C/D/F 从 review 移回 plan，用户一份文件看完全貌。
+- **review**：对 plan 的 A-F 结论做**二次验证/应力测试**（v0.5 重定义）——边界验证、假类比猎杀、主要矛盾应力测试，以三态裁决收尾。不做首次裁决（plan 的 F 模块已给），增量在于「指出 plan 结论在哪里站不住、在哪里需要加条件」。
 - **节奏哲学**:看全才有想法——明确反对 superpowers 的"一次一问",偏好"一次性输出 → 用户下钻确认"。
 
 ---

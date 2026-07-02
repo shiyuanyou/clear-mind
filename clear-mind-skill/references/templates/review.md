@@ -1,7 +1,7 @@
 # Template: review.md (Stage 2 output)
 
 > Stage 2 review 的输出模板。填实后落 `.clear-mind/<created>-<project>/review.md`。
-> **独立编写**(不用 askBQ C/D/F)。一次性输出全部内容 + 三态裁决,**不中途提问**。
+> **二次验证/应力测试**（v0.5）：plan 已输出 A-F 完整结论，review 不再做首次裁决，而是对 plan 的结论做边界验证、假类比猎杀、主要矛盾应力测试，最后给出三态裁决。**不中途提问**。
 > 方法见 [../review-method.md](../review-method.md);三块框架分别见 feasibility / analogy / expansion-framework.md。
 
 ---
@@ -28,7 +28,13 @@ input: plan.md  # 或 "用户直接带来的方案"
 
 ## 0. 被裁决的方案(一句话)
 
-> <从 plan.md 的 MINIMAL MVP 或用户带来的方案压成一句话>
+> <从 plan.md 的 MINIMAL MVP / F 模块结论 或用户带来的方案压成一句话>
+
+**plan 的关键 claim**（review 的验证对象）：
+- plan 说主要矛盾是：<从 plan §2/§7 抄>
+- plan 给的最小 MVP 是：<从 plan §2 抄>
+- plan 的 F 结论/评分是：<从 plan §7 抄>
+- review 最该应力测试的一条：<指出 plan 哪个结论最不确定>
 
 ## 1. 可行性(4 维工程扫描)
 

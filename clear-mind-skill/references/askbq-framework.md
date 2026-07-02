@@ -2,7 +2,7 @@
 
 > askBQ = "ask Better Questions"。这是 plan 阶段的最后一道引擎，承接诉求剖析和第一性原理，把分析收敛成"问对问题"。本文件定义 askBQ 的模块结构与 plan 阶段的调用范围。完整方法节奏见 [plan-method.md](plan-method.md)，输出节奏见 [whole-picture-first.md](whole-picture-first.md)。
 
-askBQ 原始结构有 6 个模块（A-F）。**clear-mind 的 plan 阶段只用 A / B / E 三个模块**（决策 #6）。C / D / F 属于 review 阶段的职责，plan 不调用——理由见本文末「模块归属边界」。
+askBQ 原始结构有 6 个模块（A-F）。**clear-mind 的 plan 阶段输出全部 A-F 六个模块**（v0.5-askbq-merge review 推翻了决策 #6 的 A/B/E-only 拆分，C/D/F 已从 review 移回 plan）。review 阶段不再独立编写裁决，而是对 plan 的结论做二次验证/应力测试——理由见本文末「模块归属边界」。
 
 ---
 
@@ -11,12 +11,15 @@ askBQ 原始结构有 6 个模块（A-F）。**clear-mind 的 plan 阶段只用 
 askBQ 不是孤立动作，它接在 plan-method 的前两步之后：
 
 ```
-诉求剖析（要什么）→ 第一性原理（PRIMARY CONSTRAINT 是什么）→ askBQ A/B/E（问对问题了吗）
+诉求剖析（要什么）→ 第一性原理（PRIMARY CONSTRAINT 是什么）→ askBQ A-F（问对问题了吗）
 ```
 
 - **模块 A（意图与目标剖析）** 深化第 1 步的诉求，输出结构化的意图拆解。
 - **模块 B（优化问题三版）** 承接第 2 步的 PRIMARY CONSTRAINT，把问题改写成更好的三个版本。
+- **模块 C（领域拓展问题）** 把问题迁移到相邻领域，寻找跨界的解决视角。
+- **模块 D（领域类似问题与可能结论）** 别人/别处是否已经解决过同类问题，结论是什么。
 - **模块 E（隐含假设与缺失信息）** 暴露前两步可能漏掉的前提，防止整个分析建立在未言明的假设上。
+- **模块 F（简单结论 + 问题评分）** 收束 A-E 的信号为有限结论，并对问题的清晰度做评分。
 
 三个模块**一次性输出**，不分轮次提问。
 
@@ -142,27 +145,32 @@ E 模块有五个子项：
 
 ---
 
-## 4. 模块归属边界（决策 #6 —— plan 不用 C/D/F）
+## 4. 模块归属（v0.5：plan 输出 A-F，review 做二次验证）
 
-askBQ 完整 6 模块中，C / D / F 属于 review 阶段，**plan 阶段不调用**。明确归属：
+askBQ 完整 6 模块全部由 **plan 阶段一次性输出**。review 不再用独立的 askBQ 格式，而是对 plan 的 A-F 结论做应力测试。
 
-| 模块 | 内容 | 归属 | plan 是否调用 |
+| 模块 | 内容 | 归属 | plan 输出 |
 |---|---|---|---|
-| **A** | 意图与目标剖析 | **plan** | ✅ 用 |
-| **B** | 优化问题三版 | **plan** | ✅ 用 |
-| **C** | 领域拓展问题 | **review** | ❌ 不用 |
-| **D** | 领域类似问题与可能结论 | **review** | ❌ 不用 |
-| **E** | 隐含假设与缺失信息 | **plan** | ✅ 用 |
-| **F** | 简单结论（有限度）+ 问题评分 | **review**（裁决种子） | ❌ 不用 |
+| **A** | 意图与目标剖析 | **plan** | ✅ |
+| **B** | 优化问题三版（含 B.3 方向推演） | **plan** | ✅ |
+| **C** | 领域拓展问题 | **plan** | ✅（v0.5 从 review 移回） |
+| **D** | 领域类似问题与可能结论 | **plan** | ✅（v0.5 从 review 移回） |
+| **E** | 隐含假设与缺失信息 | **plan** | ✅ |
+| **F** | 简单结论 + 问题评分 | **plan** | ✅（v0.5 从 review 移回） |
 
-### 为什么 C/D/F 归 review
+### 决策 #6 的原始理由（已被推翻）
 
-- **C（领域拓展）/ D（领域类似）** 与 review 的"他山之石 / 拓展"透镜职责重叠。把领域类比和机会拓展放进 plan，会和 review 的独立裁决抢戏。clear-mind 的设计是 plan 只问"诉求清楚吗、问对问题了吗"，裁决（值不值得、他处怎么做、有什么机会）留给 review。
-- **F（简单结论 + 评分）** 是裁决种子。clear-mind 的 review 阶段**独立编写**裁决（三态：WORTH-IT / CONDITIONAL / KILL-OR-REFRAME），不沿用 askBQ 的 F 格式。plan 阶段给出结论会越界进入裁决。
+> **决策溯源（不擦除，供后人理解为何走过这段路）**：决策 #6 原本将 C/D/F 划给 review，理由是"避免 askBQ 与 review 的可行性/他山/拓展职责重叠，保持干净分离"。这条逻辑在 dogfood 中被证伪——在单 agent 串行场景下，plan 和 review 是**同一个人在同一会话中**先后做两件事，拆分不增加独立性，只增加用户的拼读成本（要读两份文件才能看到完整结论）。推翻裁决见 `.clear-mind/2026-07-01-v0.5-askbq-merge/review.md`（WORTH-IT）。
 
-> 决策 #6 的逻辑：避免 askBQ 的 C/D/F 与 review 职责重叠。plan 输出"问对的问题 + 暴露的假设"，review 输出"裁决"。两者干净分离。
+### review 的新角色：二次验证 / 应力测试
 
-> **C/D/F 的实际职责由 review 侧的三个框架承载，不复用 askBQ 格式**：C（领域拓展）→ [expansion-framework.md](expansion-framework.md)；D（领域类似）→ [analogy-framework.md](analogy-framework.md)；F（裁决种子）→ [feasibility-framework.md](feasibility-framework.md)。plan 只用 A/B/E；review 用自己的三框架，**不沿用 askBQ 的 F 格式**——这是决策 #6 的干净分离，不在此补 C/D/F 的内部定义。
+review 不再做"首次裁决"——plan 的 F 模块已经给出了有限结论。review 的价值变成对 plan 结论做**边界验证**：
+
+- plan 说"这个类比成立"→ review 问"你的类比在条件 3 上没对齐吗？"
+- plan 说"最小 MVP 是 X"→ review 问"X 在这个工程约束下会先散架吗？"
+- plan 说"主要矛盾是 Y"→ review 问"Y 是不是只是表象，真正的张力在 Z？"
+
+review 侧的三个框架仍承载具体方法——[feasibility-framework.md](feasibility-framework.md)（4 维扫描 + 边界应力测试）、[analogy-framework.md](analogy-framework.md)（3 条件类比闸门）、[expansion-framework.md](expansion-framework.md)（主要矛盾 + MEP）——但它们现在是对 plan 结论做验证的工具，不再从零独立裁决。
 
 ---
 
@@ -170,7 +178,7 @@ askBQ 完整 6 模块中，C / D / F 属于 review 阶段，**plan 阶段不调�
 
 askBQ 原始 prompt 有一条节奏铁律，plan 阶段完整继承（详见 [whole-picture-first.md](whole-picture-first.md)）：
 
-- **一次性给完整分析**——A / B / E 一次输出，不分轮次。
+- **一次性给完整分析**——A / B / C / D / E / F 一次输出，不分轮次。
 - **不向用户提问**——不问补充信息。
 - **不闲聊，不解释流程**——直接给产物。
 - **信息不足时标注**——标"可能"或"不足以判断"，不编造。
@@ -179,20 +187,23 @@ askBQ 原始 prompt 有一条节奏铁律，plan 阶段完整继承（详见 [wh
 
 ---
 
-## 6. 与下游的接口（v0.2 prompt-asset 挂载预留）
+## 6. 与下游的接口（v0.5 sub-agent 角色资产化，分阶段）
 
-本框架定义 plan 阶段 askBQ 引擎的"做什么"。未来 v0.2 的 `prompt-assets/clarifier.md` 会把这做成可运行的角色资产，字段格式参照 enloom researcher.md（Version / Purpose / Role / Permissions / Output / How to work / Done Signal）。当前 v0.1 是纯文档，本框架 + plan-method.md + whole-picture-first.md 三者已足够支撑 Stage 1 的 SKILL.md 调用。
+本框架定义 plan 阶段 askBQ 引擎的"做什么"。v0.5 设计已锁定将每个模块做成可运行的 prompt-assets 角色资产，由独立 sub-agent 运行、主窗口编排装配——字段格式参照 enloom researcher.md（Purpose / Input / How to Work / Output Format / Constraints）。完整设计见 `design/2026-07-01-clear-mind-v0.5-subagent-design.md`。
 
-clarifier.md 挂载时需遵守的接口约束（此处预留，不在本轮写）：
-- 模块范围：A / B / E（硬约束，C/D/F 不进 clarifier）。
-- 节奏：一次性输出（whole-picture-first）。
+**当前阶段是纯文档形态**——本框架 + plan-method.md + whole-picture-first.md 三者已足够支撑 SKILL.md 调用。sub-agent 角色资产化按 2026-07-02 裁决**只先做 2-3 个最高杠杆角色**（B question-optimizer、D domain-scanner/analogy-mapper，可选 feasibility-stress），不全量 9 角色铺开。验证通过后再补全。
+
+角色资产挂载时需遵守的接口约束：
+- 模块范围：A-F 全模块（v0.5 推翻决策 #6 后无拆分）。
+- 节奏：一次性输出（whole-picture-first），sub-agent 在背后串行，用户看到装配后的完整 plan.md。
 - 调查优先：剖析前先读真实材料。
+- 最小上下文注入：每个 sub-agent 只注入其角色需要的最小信息，不注入其他模块完整输出（防锚定）。
 
 ---
 
 ## 附：方法论的来路（蒸馏出处）
 
-- **6 模块结构 / A·B·E 内容 / 节奏铁律** ← 用户原始 askBQ prompt（6 模块结构；A 表层/深层/期望结果类型、B 三版、E 五子项；"一次性给完整分析、不提问、不闲聊、信息不足标可能"节奏铁律）。
+- **6 模块结构 / A·B·E 内容 / 节奏铁律** ← 用户原始 askBQ prompt（6 模块结构；A 表层/深层/期望结果类型、B 三版、E 五子项；"一次性给完整分析、不提问、不闲聊、信息不足标可能"节奏铁律）。v0.5 将 C/D/F 从 review 移回 plan，恢复用户原始 prompt 的 A-F 单 pass 全模块形态。
 - **第一性原理承接（B.2 直击核心 / B.3 升维）** ← 第一性原理分析 agent 的苏格拉底解构 + PRIMARY CONSTRAINT 判别（去掉会全盘失去意义才是主要矛盾）。
 - **E 模块的可验证性 / 缺失信息标注** ← 需求澄清 agent 的 Critical Gap Check（只问一个关键问题，若无关键缺口则标 NONE）+ 压缩为可验证项的纪律。
 - **调查优先 / 不编造** ← 实践论哲学底色（调查先于方案）+ askBQ 节奏铁律（信息不足标注而非编造）。

@@ -1,5 +1,7 @@
 # Worked Example: clear-mind-self dogfood
 
+> **版本标注**：本 example 记录的是 **v0.4 dogfood** 过程（2026-07-01）。它展示的 plan/review 流程基于 v0.4 形态——plan 用 A/B/E、review 独立裁决。v0.5 已将 C/D/F 移回 plan（A-F 单文件输出）、review 改为二次验证/应力测试。本 example 作为**历史快照**保留，展示 false-problem trap 等方法论洞察仍有效；但若参考其 plan/review 具体结构，请以 v0.5 的 templates 和 method 文档为准。
+
 This is a reference, not the main trunk. The generic structures (explore/plan/review stages, askBQ engine, three-state verdict, Landing Discipline) live in the main references and templates. This file shows how those structures filled in when Clear-Mind was applied to itself — a single dogfood run that went through two rounds and directly produced v0.4's most important improvements.
 
 The task: a user sees a project README with two TODO items and asks "are there good solutions? Should we fundamentally redesign?" A direct answer would have been "fix the path drift, run dogfood" — a 10-minute patch. Clear-Mind's first round revealed the real question was entirely different.

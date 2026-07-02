@@ -39,12 +39,12 @@ Stage 2 · review  →  可行性 + 他山之石 + 拓展       →  .clear-mind
 | Stage | What it does | Lens ownership |
 |---|---|---|
 | **explore** *(optional)* | Pre-process multi-source material (local primary / wiki / Web / LLM-builtin) into `explore.md` so downstream judges from real material. Does **not** adjudicate — only material + clues + sufficiency (充分/部分/不足) | 调查优先 / 信源优先级 / 信息充分度 |
-| **plan** | Clarify demand + tear apart assumptions + ask the right questions | 诉求 / 第一性原理 / askBQ(A/B/E) |
-| **review** | Adjudicate the solution: will it hold in the real world, is there a better path, what's the primary contradiction | 可行性 / 他山之石 / 拓展 → 三态裁决 |
+| **plan** | Clarify demand + tear apart assumptions + ask the right questions | 诉求 / 第一性原理 / askBQ(A-F) |
+| **review** | Stress-test plan's conclusions: does it hold at the boundaries, are the analogies real, what's the primary contradiction | 可行性 / 他山之石 / 拓展 → 三态裁决（二次验证） |
 
 - **explore** is optional: when it runs, plan reads `explore.md` first; when skipped, plan does an inline minimal investigation (v0.1 compatible). It never gives a verdict — that's review's job.
-- **plan** runs askBQ modules **A / B / E only** (decision #6: C / D / F belong to review).
-- **review** is **written independently** — it does not reuse askBQ's C/D/F format; the verdict seed is self-produced.
+- **plan** outputs askBQ **A-F all six modules** in one pass (decision #6's A/B/E-only split was overturned by v0.5-askbq-merge review — C/D/F were moved back from review to plan).
+- **review** does **second-pass validation / stress test** on plan's conclusions — it does not give the first verdict (plan already did). It probes boundary conditions, hunts false analogies, identifies the load-bearing contradiction. The three-state verdict remains review's exit, but it is now a stress-tested verdict, not an independent first judgment.
 - All stages land in `.clear-mind/<created>-<project>/` (one directory per project, mirroring the file-as-interface convention).
 
 Read [references/explore-method.md](references/explore-method.md), [references/plan-method.md](references/plan-method.md), and [references/review-method.md](references/review-method.md) for the full method. Read [references/whole-picture-first.md](references/whole-picture-first.md) for the rhythm stance.
@@ -53,7 +53,7 @@ Read [references/explore-method.md](references/explore-method.md), [references/p
 
 Clear-Mind adopts **one-shot output** rhythm, deliberately diverging from the "one question at a time" style: it outputs a complete analysis in one pass, lands it to a file, then stops. The user supplements details, picks a branch, or drills in *after* the complete picture exists — because *you can only have ideas once you've seen the whole picture*. This is the explicit stance recorded in [references/whole-picture-first.md](references/whole-picture-first.md).
 
-- plan: one-shot output of complete A/B/E, no mid-stream questioning, lands `plan.md`.
+- plan: one-shot output of complete A-F (all six askBQ modules), no mid-stream questioning, lands `plan.md`.
 - review: one-shot output of complete analysis + verdict, lands `review.md`.
 - When information is insufficient, **mark it** ("可能" / "不足以判断") in the output — do not pause with a question.
 
@@ -90,7 +90,7 @@ Read these on demand — do not load them all into context at once:
 - [references/search-strategy.md](references/search-strategy.md) — prepare's dynamic search-strategy generation.
 - [references/plan-method.md](references/plan-method.md) — Stage 1 method (诉求 + 第一性原理).
 - [references/review-method.md](references/review-method.md) — Stage 2 method + three-state verdict.
-- [references/askbq-framework.md](references/askbq-framework.md) — askBQ engine (plan uses A/B/E).
+- [references/askbq-framework.md](references/askbq-framework.md) — askBQ engine (plan outputs A-F).
 - [references/whole-picture-first.md](references/whole-picture-first.md) — rhythm stance doc.
 
 **Stage 2 frameworks:**

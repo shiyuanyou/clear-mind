@@ -6,11 +6,11 @@
 
 | 术语 | 含义 |
 |------|------|
-| **Stage 1 · plan** | 诉求剖析 + 第一性原理 + askBQ(A/B/E)。澄清"真正在要什么、主要矛盾是什么、问对的问题"。落 `plan.md`。 |
-| **Stage 2 · review** | 可行性 + 他山之石 + 拓展 → 三态裁决。独立编写(不用 askBQ C/D/F)。落 `review.md`。 |
+| **Stage 1 · plan** | 诉求剖析 + 第一性原理 + askBQ(A-F)。澄清"真正在要什么、主要矛盾是什么、问对的问题"，输出完整 A-F 结论。落 `plan.md`。 |
+| **Stage 2 · review** | 可行性 + 他山之石 + 拓展 → 三态裁决。对 plan 的 A-F 结论做二次验证/应力测试。落 `review.md`。 |
 | **诉求** | 用户表面意图之下的深层目标。Stage 1 解剖对象(表层意图 / 深层目标 / 期望结果类型)。 |
 | **第一性原理** | 撕掉假设、设计模式、借用想法,找不可还原的根本问题与 **PRIMARY CONSTRAINT**(主要矛盾)。 |
-| **askBQ** | "ask better questions" 引擎。6 模块(A-F),plan 阶段只用 **A / B / E**(决策 #6)。 |
+| **askBQ** | "ask better questions" 引擎。6 模块(A-F),plan 阶段输出**全部 A-F**(v0.5 推翻决策 #6 的 A/B/E-only 拆分)。 |
 | **explore** | plan/review 之前的**可选前置阶段**(phase -2)。预处理预定概念 + 结合已有知识库 + 自动收集多源信息,产出 `explore.md` 供 plan 拿着真实材料下判断。**不做裁决**,只产材料 + 线索 + 充分度判断。可单独跑、可串在 plan 前、可借 enloom 做 auto-research。 |
 | **三态裁决** | Stage 2 的出口:**WORTH-IT / CONDITIONAL / KILL-OR-REFRAME**。借鉴执行编排 Evidence Contract 的三态精神,但语义不同(裁决方案,不裁决 worker)。 |
 | **Handoff** | review.md 末尾段,据三态裁决给后续去向建议(不强制)。 |
@@ -26,7 +26,10 @@
 | **Summary Confirmation Gate** | 出 plan.md 前的确认门:给理解摘要,请用户确认/纠正(非阻塞式落盘,但标注"待确认")。 |
 | **askBQ 模块 A** | 意图与目标剖析(表层/深层/期望结果类型)。 |
 | **askBQ 模块 B** | 优化问题三版(聚焦表层版 / 直击核心版 / 升维破局版)。 |
+| **askBQ 模块 C** | 领域拓展问题(把问题迁移到相邻领域寻找跨界视角)。 |
+| **askBQ 模块 D** | 领域类似问题与可能结论(别人/别处是否已解决同类问题)。 |
 | **askBQ 模块 E** | 问题缺少的信息与隐含假设(隐含前提 / 成立条件 / 可验证性 / 错误预设 / 缺失信息)。 |
+| **askBQ 模块 F** | 简单结论(有限度)+ 问题评分(收束 A-E 信号为有限结论,对问题清晰度评分)。 |
 
 ## Stage 2 内部术语(review)
 
@@ -72,7 +75,7 @@
 
 - 不要把「Stage 1 / Stage 2」叫「plan 阶段 / review 阶段」以外的东西 —— 内部统称两阶段。
 - 不要把「三态裁决」(WORTH-IT/CONDITIONAL/KILL-OR-REFRAME)与执行编排的 verdict(PASS/ISSUES/FAIL)混用 —— 前者裁决方案,后者裁决 worker。
-- 不要把「askBQ」叫「提问引擎」—— 它是剖析 + 优化问题的引擎,且 plan 只用 A/B/E。
+- 不要把「askBQ」叫「提问引擎」—— 它是剖析 + 优化问题的引擎,plan 输出全部 A-F 六模块。
 - 不要把「他山之石」叫「类比」—— 必须过 3 条件闸门才算,否则是假类比。
 - 不要把「KILL」单独用 —— clear-mind 只有 **KILL-OR-REFRAME**,没有纯 KILL(破中有立)。
 - 不要把「信息充分度」(充分/部分/不足)与「三态裁决」(WORTH-IT/CONDITIONAL/KILL-OR-REFRAME)混用 —— 前者是 explore 对**材料覆盖程度**的评估,后者是 review 对**方案值不值得做**的裁决。explore 不做裁决。
