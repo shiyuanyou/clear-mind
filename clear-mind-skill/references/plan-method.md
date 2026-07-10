@@ -134,7 +134,7 @@ REMOVABLE:  可推迟或可在第一轮省掉的功能/设计
 
 ## 3. 与 askBQ 的衔接（第三步，由 askbq-framework.md 承载）
 
-诉求 + 第一性原理之后，plan 阶段最后一步是 **askBQ（问出更好的问题）**。plan 输出 askBQ 的全部 A-F 六个模块（v0.5 推翻了决策 #6 的 A/B/E-only 拆分，C/D/F 已从 review 移回 plan）。完整技术细则见 [askbq-framework.md](askbq-framework.md)。
+诉求 + 第一性原理之后，plan 阶段最后一步是 **askBQ（问出更好的问题）**。plan 输出 askBQ 的全部 A-F 六个模块，用户在一份 plan 中看到完整结论。完整技术细则见 [askbq-framework.md](askbq-framework.md)。
 
 三步的关系：
 

@@ -2,7 +2,7 @@
 
 > askBQ = "ask Better Questions"。这是 plan 阶段的最后一道引擎，承接诉求剖析和第一性原理，把分析收敛成"问对问题"。本文件定义 askBQ 的模块结构与 plan 阶段的调用范围。完整方法节奏见 [plan-method.md](plan-method.md)，输出节奏见 [whole-picture-first.md](whole-picture-first.md)。
 
-askBQ 原始结构有 6 个模块（A-F）。**clear-mind 的 plan 阶段输出全部 A-F 六个模块**（v0.5-askbq-merge review 推翻了决策 #6 的 A/B/E-only 拆分，C/D/F 已从 review 移回 plan）。review 阶段不再独立编写裁决，而是对 plan 的结论做二次验证/应力测试——理由见本文末「模块归属边界」。
+askBQ 原始结构有 6 个模块（A-F）。**clear-mind 的 plan 阶段输出全部 A-F 六个模块**，让用户在一份 plan 中看到完整结论。review 阶段不再独立编写裁决，而是对 plan 的结论做二次验证/应力测试——理由见本文末「模块归属边界」。
 
 ---
 
@@ -21,7 +21,7 @@ askBQ 不是孤立动作，它接在 plan-method 的前两步之后：
 - **模块 E（隐含假设与缺失信息）** 暴露前两步可能漏掉的前提，防止整个分析建立在未言明的假设上。
 - **模块 F（简单结论 + 问题评分）** 收束 A-E 的信号为有限结论，并对问题的清晰度做评分。
 
-三个模块**一次性输出**，不分轮次提问。
+六个模块**一次性输出**，不分轮次提问。
 
 ---
 
@@ -158,10 +158,6 @@ askBQ 完整 6 模块全部由 **plan 阶段一次性输出**。review 不再用
 | **E** | 隐含假设与缺失信息 | **plan** | ✅ |
 | **F** | 简单结论 + 问题评分 | **plan** | ✅（v0.5 从 review 移回） |
 
-### 决策 #6 的原始理由（已被推翻）
-
-> **决策溯源（不擦除，供后人理解为何走过这段路）**：决策 #6 原本将 C/D/F 划给 review，理由是"避免 askBQ 与 review 的可行性/他山/拓展职责重叠，保持干净分离"。这条逻辑在 dogfood 中被证伪——在单 agent 串行场景下，plan 和 review 是**同一个人在同一会话中**先后做两件事，拆分不增加独立性，只增加用户的拼读成本（要读两份文件才能看到完整结论）。推翻裁决见 `.clear-mind/2026-07-01-v0.5-askbq-merge/review.md`（WORTH-IT）。
-
 ### review 的新角色：二次验证 / 应力测试
 
 review 不再做"首次裁决"——plan 的 F 模块已经给出了有限结论。review 的价值变成对 plan 结论做**边界验证**：
@@ -184,20 +180,6 @@ askBQ 原始 prompt 有一条节奏铁律，plan 阶段完整继承（详见 [wh
 - **信息不足时标注**——标"可能"或"不足以判断"，不编造。
 
 输出后停下，由用户选择深入方向再继续。
-
----
-
-## 6. 与下游的接口（v0.5 sub-agent 角色资产化，分阶段）
-
-本框架定义 plan 阶段 askBQ 引擎的"做什么"。v0.5 设计已锁定将每个模块做成可运行的 prompt-assets 角色资产，由独立 sub-agent 运行、主窗口编排装配——字段格式参照 enloom researcher.md（Purpose / Input / How to Work / Output Format / Constraints）。完整设计见 `design/2026-07-01-clear-mind-v0.5-subagent-design.md`。
-
-**当前阶段是纯文档形态**——本框架 + plan-method.md + whole-picture-first.md 三者已足够支撑 SKILL.md 调用。sub-agent 角色资产化按 2026-07-02 裁决**只先做 2-3 个最高杠杆角色**（B question-optimizer、D domain-scanner/analogy-mapper，可选 feasibility-stress），不全量 9 角色铺开。验证通过后再补全。
-
-角色资产挂载时需遵守的接口约束：
-- 模块范围：A-F 全模块（v0.5 推翻决策 #6 后无拆分）。
-- 节奏：一次性输出（whole-picture-first），sub-agent 在背后串行，用户看到装配后的完整 plan.md。
-- 调查优先：剖析前先读真实材料。
-- 最小上下文注入：每个 sub-agent 只注入其角色需要的最小信息，不注入其他模块完整输出（防锚定）。
 
 ---
 

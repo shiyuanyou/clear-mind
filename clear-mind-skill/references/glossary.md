@@ -10,7 +10,7 @@
 | **Stage 2 · review** | 可行性 + 他山之石 + 拓展 → 三态裁决。对 plan 的 A-F 结论做二次验证/应力测试。落 `review.md`。 |
 | **诉求** | 用户表面意图之下的深层目标。Stage 1 解剖对象(表层意图 / 深层目标 / 期望结果类型)。 |
 | **第一性原理** | 撕掉假设、设计模式、借用想法,找不可还原的根本问题与 **PRIMARY CONSTRAINT**(主要矛盾)。 |
-| **askBQ** | "ask better questions" 引擎。6 模块(A-F),plan 阶段输出**全部 A-F**(v0.5 推翻决策 #6 的 A/B/E-only 拆分)。 |
+| **askBQ** | "ask better questions" 引擎。6 模块(A-F)，plan 阶段一次性输出**全部 A-F**，让用户在一份 plan 中看到完整结论。 |
 | **explore** | plan/review 之前的**可选前置阶段**(phase -2)。预处理预定概念 + 结合已有知识库 + 自动收集多源信息,产出 `explore.md` 供 plan 拿着真实材料下判断。**不做裁决**,只产材料 + 线索 + 充分度判断。可单独跑、可串在 plan 前、可借 enloom 做 auto-research。 |
 | **三态裁决** | Stage 2 的出口:**WORTH-IT / CONDITIONAL / KILL-OR-REFRAME**。借鉴执行编排 Evidence Contract 的三态精神,但语义不同(裁决方案,不裁决 worker)。 |
 | **Handoff** | review.md 末尾段,据三态裁决给后续去向建议(不强制)。 |
