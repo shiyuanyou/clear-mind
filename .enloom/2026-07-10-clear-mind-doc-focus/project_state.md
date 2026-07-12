@@ -68,7 +68,7 @@ T004 independently verified:
 
 | item | status | note |
 |------|--------|------|
-| Installed skill sync | deferred by decision | `/Users/bigo/.agents/skills/clear-mind/` was deliberately not changed; source and installed copy may differ until a separate approved sync task. |
+| Installed skill sync | resolved 2026-07-12 | `/Users/bigo/.agents/skills/clear-mind/` was synchronized to source package v0.5 on 2026-07-12; `diff -qr` verified zero differences. |
 
 ### Broken References
 
@@ -85,7 +85,7 @@ No current-mainline broken references remain. Historical missing/out-of-scope pr
 
 | item | risk | mitigation |
 |------|------|------------|
-| Installed-copy drift | Users invoking the installed copy may see older documentation than source. | Sync is an explicit future decision; current `README.md` exposes the caveat. |
+| Installed-copy drift | Users invoking the installed copy may see older documentation than source. | Sync is an explicit future decision; current `README.md` exposes the caveat. **Resolved 2026-07-12:** installed copy synchronized to source package v0.5; `diff -qr` verified zero differences. |
 
 ### Rejected Reports
 
@@ -112,7 +112,7 @@ No current-mainline broken references remain. Historical missing/out-of-scope pr
 
 ## Human Decisions Needed
 
-- Whether and when to synchronize the cleaned source package to `/Users/bigo/.agents/skills/clear-mind/`.
+- Whether and when to synchronize the cleaned source package to `/Users/bigo/.agents/skills/clear-mind/`. **Decided & done 2026-07-12:** synchronized to source v0.5, `diff -qr` clean.
 - Whether Enloom runtime-adapter/process lessons should become a separate `enloom` project task. Do not modify Enloom from this project.
 
 ## Next Review Point

@@ -47,4 +47,4 @@ The files are an interface, not a mandatory downstream workflow. A later skill m
 
 Historical material is preserved and indexed in [archive/history/README.md](archive/history/README.md). Archived snapshots can contain superseded rules or stale links; use the current skill package for operational guidance.
 
-The installed copy at `/Users/bigo/.agents/skills/clear-mind/` was intentionally **not** synchronized during this documentation cleanup. Until a separate sync is approved, it may differ from `clear-mind-skill/`.
+The installed copy at `/Users/bigo/.agents/skills/clear-mind/` was synchronized to `clear-mind-skill/` on 2026-07-12 (source package v0.5), and `diff -qr` verified zero differences between the two. Going forward, treat `clear-mind-skill/` as the authority and re-sync the installed copy whenever the source changes.
