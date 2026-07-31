@@ -1,0 +1,232 @@
+.enloom/2026-07-31-clear-mind-convergence/archive/P0-entry.md
+  s_f3fe3eb6455447::t_1d209d469de70e 1-57
+.enloom/2026-07-31-clear-mind-convergence/archive/P1-entry.md
+  s_f3fe3eb6455447::t_2d3b8024c64486 1-49
+.enloom/2026-07-31-clear-mind-convergence/archive/P2-entry.md
+  s_f3fe3eb6455447::t_2862928f153390 1-49
+.enloom/2026-07-31-clear-mind-convergence/archive/P3-entry.md
+  s_f3fe3eb6455447::t_9243280e32c51b 1-22
+.enloom/2026-07-31-clear-mind-convergence/decisions.md
+  s_f3fe3eb6455447::t_52a9f2de8ac17e 1-50
+.enloom/2026-07-31-clear-mind-convergence/project_state.md
+  s_f3fe3eb6455447::t_84451c1d0021c3 1,3,5,7,9,11,13-24,26,28-77,79,81,83,85-86,88,90-92,94,96,98,100,102-105,107,109,111,113
+.enloom/2026-07-31-clear-mind-convergence/runs/T001-baseline-contraction-audit/report.md
+  s_ab3e4d4b62f2cd::t_c0a086550731f9 1-146
+.enloom/2026-07-31-clear-mind-convergence/runs/T001-baseline-contraction-audit/review-result.md
+  s_f3fe3eb6455447::t_8d558bfc46ced7 1-38
+.enloom/2026-07-31-clear-mind-convergence/runs/T001-baseline-contraction-audit/task.md
+  s_f3fe3eb6455447::t_99beafe0880dd8 1-51
+.enloom/2026-07-31-clear-mind-convergence/runs/T002-contract-cutover/output.md
+  s_868ee6df60d0ac::t_2d6023f46196d0 1-49
+.enloom/2026-07-31-clear-mind-convergence/runs/T002-contract-cutover/report.md
+  s_868ee6df60d0ac::t_743370126bc49e 1-56
+.enloom/2026-07-31-clear-mind-convergence/runs/T002-contract-cutover/review-result.md
+  s_f3fe3eb6455447::t_52f819ca9d238d 1-31
+.enloom/2026-07-31-clear-mind-convergence/runs/T002-contract-cutover/task.md
+  s_f3fe3eb6455447::t_3b19a9dcbfeda9 1,3-4,6,8-9,11,13-16,18,20-23,25,27-30,32,34,36-42,44-45,47,49
+.enloom/2026-07-31-clear-mind-convergence/runs/T003-old-skill-dogfood/report.md
+  s_7362f3cd2ade1f::t_ad1b72c55266a1 1-50
+.enloom/2026-07-31-clear-mind-convergence/runs/T003-old-skill-dogfood/review-result.md
+  s_f3fe3eb6455447::t_b05d1ec812794d 1-7
+.enloom/2026-07-31-clear-mind-convergence/runs/T003-old-skill-dogfood/task.md
+  s_f3fe3eb6455447::t_da4e6fbbc81633 1-47
+.enloom/2026-07-31-clear-mind-convergence/runs/T004-new-skill-dogfood/output.md
+  s_b42d5f70e2693a::t_defab0ea3036fb 1,3,5,7,9-13,15,17,19-21,23,25-33,35,37,39,41,43,45,47,49-52,54,56,58,60,62,64,66-68,70,72-80,82,84,86,88,90,92,94,96-99,101,103,105,107,109,111,113,115,117-120,122,124-131,133-134,136-137,139,141,143,145,147,149-152,154,156,158,160,162,164-167
+.enloom/2026-07-31-clear-mind-convergence/runs/T004-new-skill-dogfood/report.md
+  s_b42d5f70e2693a::t_b1b7b61a1c44c9 1,3,5,7,9-13,15,17,19-23,25,27-31,33,35,37,39-42,44,46-48,50,52
+.enloom/2026-07-31-clear-mind-convergence/runs/T004-new-skill-dogfood/review-result.md
+  s_f3fe3eb6455447::t_c75d86308a23a5 1-7
+.enloom/2026-07-31-clear-mind-convergence/runs/T004-new-skill-dogfood/task.md
+  s_f3fe3eb6455447::t_a5f20fc94ab8d0 1-47
+.enloom/2026-07-31-clear-mind-convergence/runs/T007-p1-independent-review/output.md
+  s_9e1208e32fe96a::t_7aef223a675c66 1-32
+.enloom/2026-07-31-clear-mind-convergence/runs/T007-p1-independent-review/report.md
+  s_9e1208e32fe96a::t_a1745b2a1f8dfd 1-59
+.enloom/2026-07-31-clear-mind-convergence/runs/T007-p1-independent-review/review-result.md
+  s_f3fe3eb6455447::t_f0c36bfb01e718 1-7
+.enloom/2026-07-31-clear-mind-convergence/runs/T007-p1-independent-review/task.md
+  s_f3fe3eb6455447::t_18e06e74ae21db 1,3-4,6,8-9,11,13-16,18,20-22,24,26-28,30,32-38,40,42,44
+.enloom/2026-07-31-clear-mind-convergence/runs/T008-local-consumer-audit/output.md
+  s_2315b3966ec891::t_62b7cc78525628 1,3,5,7,9-11,13,15,17-49
+.enloom/2026-07-31-clear-mind-convergence/runs/T008-local-consumer-audit/report.md
+  s_dfb71a04d0fa16::t_c9b02efaad40fa 1-41
+.enloom/2026-07-31-clear-mind-convergence/runs/T008-local-consumer-audit/task.md
+  s_f3fe3eb6455447::t_3446a9582568bb 1-44
+.enloom/2026-07-31-clear-mind-convergence/runs/T009-external-consumer-audit/output.md
+  s_2315b3966ec891::t_3d11aee8f992cf 1-71
+.enloom/2026-07-31-clear-mind-convergence/runs/T009-external-consumer-audit/report.md
+  s_2315b3966ec891::t_4a48d1903a5203 1-66
+.enloom/2026-07-31-clear-mind-convergence/runs/T009-external-consumer-audit/review-result.md
+  s_f3fe3eb6455447::t_34321d1361460c 1-18
+.enloom/2026-07-31-clear-mind-convergence/runs/T009-external-consumer-audit/task.md
+  s_dfb71a04d0fa16::t_654e6ff2447c8e 1-45
+.enloom/2026-07-31-clear-mind-convergence/runs/T010-source-cleanup/output.md
+  s_d4d51f27c6cdf6::t_82a3da524b5831 1-39
+.enloom/2026-07-31-clear-mind-convergence/runs/T010-source-cleanup/report.md
+  s_d4d51f27c6cdf6::t_23bf5b85a29450 1-53
+.enloom/2026-07-31-clear-mind-convergence/runs/T010-source-cleanup/review-result.md
+  s_f3fe3eb6455447::t_8913fdc775b489 1-18
+.enloom/2026-07-31-clear-mind-convergence/runs/T010-source-cleanup/task.md
+  s_f3fe3eb6455447::t_cf7c0460b401a3 1-50
+.enloom/2026-07-31-clear-mind-convergence/runs/T011-p2-independent-review/report.md
+  s_0b7bb7d002d181::t_f006720eadeb23 1-49
+.enloom/2026-07-31-clear-mind-convergence/runs/T011-p2-independent-review/review-result.md
+  s_f3fe3eb6455447::t_2ba5ddd3289556 1-18
+.enloom/2026-07-31-clear-mind-convergence/runs/T011-p2-independent-review/task.md
+  s_f3fe3eb6455447::t_c64db789a81052 1-46
+.enloom/2026-07-31-clear-mind-convergence/runs/T012-installed-baseline/output.md
+  s_5fded4e1f6dbd6::t_11a5cde2f137da 1-54
+.enloom/2026-07-31-clear-mind-convergence/runs/T012-installed-baseline/report.md
+  s_5fded4e1f6dbd6::t_0d1154fabff021 1-44
+.enloom/2026-07-31-clear-mind-convergence/runs/T012-installed-baseline/review-result.md
+  s_f3fe3eb6455447::t_c255e682c85e7f 1-15
+.enloom/2026-07-31-clear-mind-convergence/runs/T012-installed-baseline/task.md
+  s_f3fe3eb6455447::t_f89824d644e726 1-12
+.enloom/2026-07-31-clear-mind-convergence/runs/T013-installed-sync/output.md
+  s_000706dc9d8c02::t_ab9185d14eaa89 1-36
+.enloom/2026-07-31-clear-mind-convergence/runs/T013-installed-sync/report.md
+  s_000706dc9d8c02::t_d5bd949d516ac5 1-45
+.enloom/2026-07-31-clear-mind-convergence/runs/T013-installed-sync/task.md
+  s_f3fe3eb6455447::t_3c90f348e8caec 1-12
+.enloom/2026-07-31-clear-mind-convergence/runs/T014-p3-independent-review/output.md
+  s_909eee40b008ae::t_4cbf5a1fca23c3 1,3,5,7,9-15,17,19-20,22,24
+.enloom/2026-07-31-clear-mind-convergence/runs/T014-p3-independent-review/report.md
+  s_909eee40b008ae::t_aa2372008ebdc2 1,3,5,7,9,11,13,15-19,21,23-27,29,31,33,35-37,39,41,43,45,47
+.enloom/2026-07-31-clear-mind-convergence/runs/T014-p3-independent-review/review-result.md
+  s_f3fe3eb6455447::t_e494a3bc236c4a 1-15
+.enloom/2026-07-31-clear-mind-convergence/runs/T014-p3-independent-review/task.md
+  s_f3fe3eb6455447::t_c8beaa33c63669 1-12
+.enloom/2026-07-31-clear-mind-convergence/tasks/phase-plan-P0.md
+  s_f3fe3eb6455447::t_d3dcd105f9393b 1-57
+.enloom/2026-07-31-clear-mind-convergence/tasks/phase-plan-P1.md
+  s_f3fe3eb6455447::t_58883e0c4aa44d 1-66
+.enloom/2026-07-31-clear-mind-convergence/tasks/phase-plan-P2.md
+  s_f3fe3eb6455447::t_1aa7b891c3fa4c 1-64
+.enloom/2026-07-31-clear-mind-convergence/tasks/phase-plan-P3.md
+  s_f3fe3eb6455447::t_e5c5853771f0c4 1-61
+.enloom/task_board.md
+  s_f3fe3eb6455447::t_fbd72d5d47048a 7
+PLAYBOOK.md
+  s_f3fe3eb6455447::t_6ae2b0e9248643 32
+clear-mind-skill/SKILL.md
+  s_868ee6df60d0ac::t_2120111b6faf04 3,8,12-14,16,18,20,22-25,27,29-32,34,36,38,40,42-45,47,49,51,53,55-57,61
+clear-mind-skill/references/honest-limitations.md
+  s_868ee6df60d0ac::t_a54aa4d1c600da 1,3,5,7,9,11,13,15,17,19,21,23
+clear-mind-skill/references/templates/decision.md
+  s_868ee6df60d0ac::t_7838a7ccd0895d 1,3,5,9-14,16-41,43,45,47,49,51,53-56
+clear-mind-skill/references/trigger-contract.md
+  s_868ee6df60d0ac::t_6bb3a15a22ea03 3,5,7,9,11,13,15,17-18,20,22,24-28,30,32,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "06f5f91ab3a6b9b1af3dc066c9d865ead711b6db",
+  "prompts": {},
+  "logical_commit_id": "06f5f91ab3a6b9b1af3dc066c9d865ead711b6db",
+  "sessions": {
+    "s_000706dc9d8c02": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb751-fdc2-7530-a0fc-c2cd0309ad0f",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_0b7bb7d002d181": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb73e-6a75-72b0-8442-cf6ba97b2454",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_2315b3966ec891": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb737-dfd6-7970-9e8d-9c03c0824ad4",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_5fded4e1f6dbd6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb750-2d29-71a0-9649-0b7bf942bf3d",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_7362f3cd2ade1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb72c-56f8-7191-901c-ec77aca6e6e3",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_868ee6df60d0ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb725-7771-79e0-8ff2-df5c9c4bb8dd",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_909eee40b008ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb754-0042-73e1-8236-57b7c51178d8",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_9e1208e32fe96a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb72f-aaf0-7d03-84ce-6f22c6deaf0a",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_ab3e4d4b62f2cd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb65c-e764-7052-9fe0-115ce46a289d",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_b42d5f70e2693a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb72c-6966-7b51-a7a4-1268ee0885d6",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_d4d51f27c6cdf6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb73c-0a0f-7002-a5d1-7ec7dd9fe10f",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_dfb71a04d0fa16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb737-ccc7-7573-a994-d3861b616bfa",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_f3fe3eb6455447": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb657-8828-7b60-ba0f-d4764b6acce8",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    }
+  }
+}
