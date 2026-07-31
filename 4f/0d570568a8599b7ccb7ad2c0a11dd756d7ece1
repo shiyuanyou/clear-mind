@@ -1,0 +1,60 @@
+.enloom/2026-07-31-clear-mind-convergence/runs/T015-prompt-modes/output.md
+  s_ca77790877f854::t_563978ac167ce5 1-15
+.enloom/2026-07-31-clear-mind-convergence/runs/T015-prompt-modes/report.md
+  s_ca77790877f854::t_51fef52b32414e 1-48
+.enloom/2026-07-31-clear-mind-convergence/runs/T015-prompt-modes/task.md
+  s_f3fe3eb6455447::t_748b6155e74c27 1-12
+.enloom/2026-07-31-clear-mind-convergence/runs/T016-prompt-modes-review/output.md
+  s_f3fe3eb6455447::t_0505f75eb62570 1-28
+.enloom/2026-07-31-clear-mind-convergence/runs/T016-prompt-modes-review/report.md
+  s_f7e198d0526f5b::t_3ea03082eecd53 1-37
+.enloom/2026-07-31-clear-mind-convergence/runs/T016-prompt-modes-review/review-result.md
+  s_f3fe3eb6455447::t_4c97a3d39887d0 1-15
+.enloom/2026-07-31-clear-mind-convergence/runs/T016-prompt-modes-review/task.md
+  s_f3fe3eb6455447::t_fd0c62ea7d4552 1-12
+.enloom/2026-07-31-clear-mind-convergence/runs/T017-installed-prompt-modes-sync/task.md
+  s_f3fe3eb6455447::t_4c2d2dbb6a710c 1-12
+.enloom/2026-07-31-clear-mind-convergence/tasks/phase-plan-P4.md
+  s_f3fe3eb6455447::t_7324754fb43ac0 1-50
+README.md
+  s_ca77790877f854::t_7161e67e90a9d4 21-65,76
+README_EN.md
+  s_ca77790877f854::t_519370b93f52c3 21-70,81
+clear-mind-skill/references/templates/decision.md
+  s_ca77790877f854::t_e8881382a40161 15,25-28
+clear-mind-skill/references/trigger-contract.md
+  s_ca77790877f854::t_fe2d5eb65016de 22-31,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "4f0d570568a8599b7ccb7ad2c0a11dd756d7ece1",
+  "prompts": {},
+  "logical_commit_id": "4f0d570568a8599b7ccb7ad2c0a11dd756d7ece1",
+  "sessions": {
+    "s_ca77790877f854": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb762-4709-7570-b964-dc3935d69860",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_f3fe3eb6455447": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb657-8828-7b60-ba0f-d4764b6acce8",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    },
+    "s_f7e198d0526f5b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fb765-0a58-73a2-be65-f276ba406dfd",
+        "model": "unknown"
+      },
+      "human_author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    }
+  }
+}
