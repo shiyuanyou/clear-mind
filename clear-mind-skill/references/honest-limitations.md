@@ -1,59 +1,23 @@
-# Honest Limitations(诚实盲区声明)
+# Honest Limitations
 
-本文件声明 clear-mind 在单 agent 串行环境下**无法靠自身机制保证**的可靠性属性。它不是缺陷清单,也不是待办——这里列出的每一项都是**设计上的已知边界**,选择诚实声明而非掩盖。
+Clear-Mind makes a single-pass decision easier to inspect; it does not make the decision mechanically certain. The following limits are structural and must be visible to readers.
 
-> 本文件记录 Clear-Mind 的既有诚实盲区：陈述事实，说明哪些可靠性来自纪律而非执行保证。
-> 本文件只声明盲区，不解决它们；落盘纪律与这些声明互补但不重叠。
+## 1. A decision card is not independent review
 
-声明这些不使 clear-mind 不可用——它使 clear-mind 诚实。一个知道这些边界的用户(或下游 skill),比一个默认"plan/review 是独立隔离的、下游一定读了产出"的用户,能做出更好的判断。
+Facts, assumptions, options, and the recommendation may be produced in one model context. The label separation makes reasoning inspectable, but does not provide an independent re-derivation of the recommendation. High-impact decisions should request independent review or stronger evidence outside this skill.
 
-**本文件的范围**。这里只覆盖"单 agent 串行环境下,clear-mind 自身机制无法保证的可靠性属性"——即 plan→review 两阶段在同一上下文运行、产出一次性给出、跨 skill 读端不可控这三类。它**不覆盖**:prompt 工程质量、模型能力上限、任务本身的内在不确定性。那些是使用任何 LLM skill 都共有的,不属于 clear-mind 特有的盲区。本文件也不重复 review-method / plan-method 已有的纪律——那些是 clear-mind 要求自己遵守的;本文件声明的是这些纪律的保证强度。
+## 2. Evidence is bounded by what was inspected
 
-**与 enloom Evidence Contract 的关系**。两者结构同源(都受"诚实声明 > 默掩盖"原则驱动),但盲区表面不同:enloom 声明的是 worker/verify/audit 跨角色隔离与并行真实性的缺失;clear-mind 声明的是 plan/review 两阶段裁决独立性、一次性输出、跨 skill 读端这三项。clear-mind 比 enloom 更依赖这个声明——因为它的整个设计前提就是 plan→review 两阶段裁决在同一 agent 内完成。
+The contract asks for decision-changing evidence, not exhaustive research. An absent source, stale source, or unobserved failure mode can reverse a conclusion. Facts need locators when available; unsupported claims must remain assumptions with a reversal condition.
 
-**如何使用这份文件**。它不改变 clear-mind 的运行方式——行为仍由 SKILL.md 与各 method 文档决定。它的读者是两类:(1) **用户**,在读一份裁决前校准期望,知道哪些维度是"自律维持"而非"系统保证";(2) **下游 skill**(如 enloom Orient),在消费 plan.md / review.md 前知道这份产出的读端不被上游保证。两种读者都不需要据此修改 clear-mind,只需据此校准信任度。
+## 3. Preferences cannot be proved
 
----
+Stakeholder priorities determine many good choices. Labeling a preference prevents it from masquerading as fact, but does not resolve conflicts between owners. Multi-owner disagreements may require a durable record and explicit human resolution.
 
-## X.1 review 的二次验证靠声明,而非执行隔离
+## 4. A durable record is not a guarantee of consumption
 
-plan(Stage 1)与 review(Stage 2)在单 agent、甚至同一个 session 中先后运行。v0.5 之后 plan 输出 A-F 完整结论，review 对 plan 的结论做**二次验证/应力测试**(见 [review-method.md](review-method.md) §2)。review 的"验证增量"——它是否真的挑战了 plan 的结论而非复读——**依赖 agent 遵守"对 plan 结论做边界验证、不复读"这条纪律**,而非真实执行隔离。
+Writing `decision.md` preserves a boundary across sessions; it does not prove that a later person or workflow read it, accepted it, or executed it correctly. The handoff field records only the recommendation made by Clear-Mind.
 
-- 这里没有任何独立子进程保证 review 真的没被 plan 的结论锚定,也没有第二个模型重新推导裁决。
-- 实质上是**同一个模型上下文先后扮演两个角色**。review 的"二次验证"是声明出来的，不是隔离出来的；当前方法仍是单上下文。
-- 这条纪律仍是有效的软约束——它让 review 用可行性 / 他山之石 / 拓展三框架对 plan 的 A-F 结论逐条做应力测试,而非复述 plan 已给出的结论。但它无法被机械验证:没有检查能判定 review 的应力测试是否真的独立于 plan,还是悄悄沿用了 plan 已得出的判断。
-- 一个可观察的弱化信号:当 review 的裁决方向与 plan 的 F 模块结论高度一致、且未引入 plan 之外的可行性反驳时,可能是同一上下文延续推理所致,而非独立审视后的巧合收敛。这并非缺陷判定,只是读 review 时值得留意的倾斜方向。
+## 5. Clear-Mind does not verify execution
 
-**诚实姿态**:当 plan 与 review 由同一 agent 连续产出时,review 的二次验证可信度低于"由独立上下文重新推导"的情形。这是 plan→review 两阶段设计在单 agent 环境下的结构性代价,不随纪律的完善而消失。区分它:这不是说 review 不可信,而是说它的验证增量是"自律维持"的,而非"隔离保证"的。
-
-## X.2 一次性输出,没有修正循环
-
-plan 和 review 都是**一次性输出完整文档**(见 plan-method / review-method §3"一次性输出节奏")。这意味着:
-
-- 没有"事后补充信息 → 修正裁决"的循环。信息不足时,**在文中标注"可能 / 不足以判断"是唯一止损机制**——它把不确定性显式化交给用户判断,而不是暂停流程去追问。
-- 这是一个刻意的设计选择(与 superpowers brainstorming"一次一问"分道,见 [whole-picture-first.md](whole-picture-first.md)):让用户看到完整图景再决定深入哪一支,优于把判断切碎成多轮提问。
-- 代价是结构性的:当某项关键信息确实缺失时,裁决会在那一点上变弱,且 clear-mind 不会自己回来补。一个真正需要补全才能定论的项,在一次性输出里只能停在"不足以判断",而无法触发"获取信息 → 重判"的闭环。标注诚实承认了这一点,但不消除它。
-- 这与 CONDITIONAL 裁决不冲突:CONDITIONAL 列出的是"满足 X/Y/Z 后才值得"的可判断条件,是面向未来的路径;而一次性输出的代价面向的是"此刻信息就不足"的当下——后者没有回路,只能标注后交还用户。
-- 补救路径只在外部:用户读完标注后,若决定补全关键信息,只能**重跑一次 plan 或 review**(带着新信息从头来),而非在原裁决上增量修订。这是"一次性"在时间维度上的真实成本。
-
-**诚实姿态**:一次性输出换取了完整图景,代价是放弃"补全后重判"的能力。凡标"不足以判断 / 可能"的项,其可信度本就低于信息齐全的项,不应被当作已确认结论使用,也不应被静默地当作缺席而忽略。
-
-## X.3 不验证下游是否读了产出
-
-clear-mind 产出 `plan.md` / `review.md` 并落盘后,**不确保下游 skill(如 enloom Orient)真的读取了它们**。
-
-- "上游不写"由 C1 的落盘闸门修(出口检查文件存在),那是 clear-mind **自己内部**能管的、属于自身控制面。
-- "下游不读"是另一个方向的盲区:clear-mind 产出文件、给 handoff 建议,但**不知道执行编排是否会被调用、调用时是否真的读了产出**。当前这靠 trust(下游自觉读)而非 check(clear-mind 无法验证)。
-- 这与 clear-mind 的正交设计一致——它只产出文件 + 给建议,不强制后续去向(见 [review-method.md](review-method.md) §6 Handoff)。但正交也意味着接口的读端不在 clear-mind 的控制面内:C1 能保证"写了",却没有任何机制保证"被读了"。
-- 因此文件接口的可靠性是对称缺失的:写端由闸门加固,读端靠信任。把两者当成同等可靠,会高估接口的整体可信度。
-- 实际影响:若 enloom Orient 未读 review.md 就进入执行,clear-mind 的裁决(尤其 KILL-OR-REFRAME 的 reframing 方向、CONDITIONAL 的前置条件)会无声地不被采纳,而 clear-mind 不会收到任何"未被读取"的信号。这是接口静默失败的一种形态。
-
-**诚实姿态**:`plan.md` / `review.md` 的存在不等于它们被消费。跨 skill 的读端可靠性,当前是声明而非验证。
-
----
-
-这三项与 [review-method.md](review-method.md)、[plan-method.md](plan-method.md) 的纪律互为补充:那些文档定义 clear-mind **要求自己遵守**的纪律,本文件诚实声明这些纪律**靠声明而非执行保证**的边界。两者合在一起,是 clear-mind 对自身可信度的完整姿态——既不夸大隔离强度,也不回避一次性输出的代价。
-
-三项之间的关系也值得点明:X.1(角色隔离)是裁决**生成**时的盲区,X.2(一次性输出)是裁决**形式**上的盲区,X.3(下游不读)是裁决**消费**时的盲区。三者分别落在产出的前、中、后,合起来构成对"一份裁决从产出到生效"全链路的诚实边界声明。没有任何一项被另一项覆盖,各自指向不同的薄弱面。
-
-> **一句话总结**:clear-mind 的可靠性来自"纪律 + 诚实声明"两层,而非"执行隔离 + 机械验证"。本文件是第二层。读 clear-mind 任何一份裁决前,先读这份——它告诉你这份裁决在哪些维度上是"自律维持"的,而非"系统保证"的。
+Clear-Mind may recommend Enloom for work that needs a longer execution lifecycle, but it does not invoke it or verify downstream delivery. Decision quality and execution quality are separate claims.
