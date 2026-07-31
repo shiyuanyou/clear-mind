@@ -29,7 +29,7 @@ points at a planned source.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | clear-mind-fixes | enloom | `.enloom` | `.enloom/2026-07-01-clear-mind-fixes` | docked | Phase 1 complete (3/3 worker PASS) | Phase 1 fixed path drift and landed v0.4 scheme A (adaptive short-circuit) and scheme B (askBQ direction push). | `.enloom/2026-07-01-clear-mind-fixes/project_state.md` | — | 2026-07-01 | 2026-07-01 | v0.5 |
 | clear-mind-doc-focus | enloom | `.enloom` | `.enloom/2026-07-10-clear-mind-doc-focus` | docked | Phase 1 closed (T003 + T004 PASS) | Phase 1 split current docs from history archive and focused the skill's operational SSOT. | `.enloom/2026-07-10-clear-mind-doc-focus/project_state.md` | — | 2026-07-10 | 2026-07-10 | v0.5 |
-| clear-mind-convergence | enloom | `.enloom` | `.enloom/2026-07-31-clear-mind-convergence` | docked | P3 accepted | Clear-Mind source and installed copy converge on the four-file decision-compressor surface; optional Enloom reader migration remains separate. | `.enloom/2026-07-31-clear-mind-convergence/project_state.md` | — | 2026-07-31 | 2026-07-31 | v0.5 |
+| clear-mind-convergence | enloom | `.enloom` | `.enloom/2026-07-31-clear-mind-convergence` | docked | P4 accepted | Clear-Mind has a four-file decision-compressor surface with explicit evidence modes and matching installed parity; optional Enloom reader migration remains separate. | `.enloom/2026-07-31-clear-mind-convergence/project_state.md` | — | 2026-07-31 | 2026-07-31 | v0.5 |
 
 ## Drydock Index
 

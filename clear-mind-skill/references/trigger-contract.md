@@ -19,10 +19,20 @@ If the request is ambiguous, ask at most one routing question:
 
 Do not use the question as ceremony when the answer is already clear from the request.
 
+## Evidence Mode
+
+Choose one explicit `evidence_mode` for a `decision` request. It controls only the evidence inspection inside the one decision card; it does not create an exploration lifecycle.
+
+- `none`: use only material supplied in the conversation. Do not search external sources or inspect the repository. Label material that was not supplied as `Not checked`, not as fact.
+- `repository`: inspect only decision-changing local code, docs, configuration, and history. It is read-only: do not modify files, run mutating commands, or search external sources. Cite relevant paths and locators.
+- `external`: use an available external MCP or authoritative source only when the user explicitly opts in and the fact could change the recommendation. Keep the check bounded to the decision question; prefer primary or official sources. If a source is unavailable, missing, stale, or conflicting, record it as `Not checked` or an assumption with its reversal condition; never convert it into a fact.
+
+If no mode is requested, default to `none`. A user can choose a mode in the request without changing the `direct | decision` route.
+
 ## `decision` Route
 
 1. State the positive target and the negative target: what success is, and what must not be sacrificed or accidentally built.
-2. Inspect only decision-changing evidence. Treat unverified claims as assumptions and name the reversal condition.
+2. Inspect only decision-changing evidence permitted by `evidence_mode`. Treat unverified claims as assumptions and name the reversal condition.
 3. Compare only realistic options and their material tradeoffs.
 4. Emit one inline decision card with `worth_doing` and `do_now`.
 5. Persist one `decision.md` only if the cross-session, costly/irreversible, multi-owner, or evidence-dispute threshold is met.

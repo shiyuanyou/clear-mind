@@ -8,7 +8,7 @@
 
 ## Current Phase
 
-P3 installed-copy synchronization 已关闭（`PASS / accepted`）。本次 Clear-Mind 收缩已完成；Enloom 可选 reader migration 未包含在本项目范围内。
+P4 explicit evidence modes and prompt templates 已关闭（`PASS / accepted`）。Clear-Mind 收缩与可见探索入口均已完成；Enloom 可选 reader migration 未包含在本项目范围内。
 
 - Triage: explicit sub-agent request + long-lived skill redesign → `enloom`.
 - C12 preflight: independent sub-agent availability = yes (workspace collaboration runtime exposes executable sub-agents).
@@ -19,6 +19,7 @@ P3 installed-copy synchronization 已关闭（`PASS / accepted`）。本次 Clea
 - P1 used one bounded writer, paired old/new rule-derived dogfood, and a fresh independent review; shared source and control state stayed serial.
 - P2 audited local and external consumers before deleting the exact 16 unreachable legacy source files; the source package now contains exactly four runtime files.
 - P3 applied the accepted frozen delta to the installed copy: four named copies/overwrites and sixteen audited named removals; source and installed trees now match exactly.
+- P4 added `evidence_mode=none|repository|external`, three copyable bilingual prompts, and decision-card `Not Checked`; installed parity remains exact.
 - `.clear-mind/` pre-phase artifact: not present and not needed; the user's supplied contraction thesis is the phase input.
 - T001 classified all 19 runtime files exactly once: 3 keep/core, 8 merge-or-rewrite, 8 remove-from-runtime/archive.
 - Compaction not triggered: this state is below 200 lines and has 4 accepted results.
@@ -37,6 +38,7 @@ P3 installed-copy synchronization 已关闭（`PASS / accepted`）。本次 Clea
 | T012 installed baseline | accepted (`PASS`) | `runs/T012-installed-baseline/{output,report,review-result}.md` |
 | T013 installed sync | accepted (`PASS`) | `runs/T013-installed-sync/{output,report}.md` |
 | T014 independent P3 review | accepted (`PASS`) | `runs/T014-p3-independent-review/{output,report,review-result}.md` |
+| T015–T018 P4 prompts, review, sync, final review | accepted (`PASS`) | `runs/T015-prompt-modes/` through `runs/T018-p4-final-review/` |
 
 Accepted P0 planning conclusion:
 
@@ -64,6 +66,7 @@ Accepted P0 planning conclusion:
 | T012-installed-baseline | accepted (`PASS`) | researcher + control |
 | T013-installed-sync | accepted (`PASS`) | installer + control |
 | T014-p3-independent-review | accepted (`PASS`) | reviewer + control |
+| T015–T018 P4 | accepted (`PASS`) | writer / reviewer / installer + control |
 
 ### Promised Outputs
 
@@ -103,6 +106,7 @@ None.
 | P1 contract cutover and dogfood | closed / accepted | `archive/P1-entry.md` |
 | P2 consumer audit and source cleanup | closed / accepted | `archive/P2-entry.md` |
 | P3 installed-copy synchronization | closed / accepted | `archive/P3-entry.md` |
+| P4 explicit evidence modes and prompt templates | closed / accepted | `archive/P4-entry.md` |
 
 ## Human Decisions Needed
 

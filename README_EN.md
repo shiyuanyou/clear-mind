@@ -18,6 +18,56 @@ Every non-direct card names the positive target, negative target, facts, assumpt
 
 `worth_doing=no` requires a better problem frame or smallest learning step. `do_now=later` requires an observable revisit condition.
 
+## Copyable prompts
+
+A `decision` can explicitly select its evidence depth: `evidence_mode=none|repository|external`. The default is `none`. All three modes serve one decision card; none restores a multi-stage exploration workflow.
+
+### Organize directly (`none`)
+
+```text
+Use Clear-Mind to organize the following material:
+
+<material>
+
+evidence_mode=none. Do not search external information or inspect the repository;
+use only the material supplied. Separate facts, assumptions, preferences, and
+recommendations, then give the shortest executable next step.
+```
+
+### Explore the current repository (`repository`)
+
+```text
+Use Clear-Mind to explore the current repository and decide:
+
+<question to decide>
+
+evidence_mode=repository. Read only the code, documentation, configuration, and
+history directly relevant to this decision. Do not modify files or search the web.
+
+Output: current facts and key conflicts (with paths/locators), unconfirmed
+assumptions, realistic options and costs, a recommendation, worth_doing / do_now,
+and the smallest safe change scope if we continue.
+```
+
+### Complex decision with bounded external search (`external`)
+
+```text
+Use Clear-Mind to decide whether the following is worth doing and whether to start now:
+
+<topic>
+
+This is a complex task. evidence_mode=external. Use only currently available
+external MCPs or authoritative sources to check unknown facts that could change the
+recommendation; prioritize cost, capability limits, compliance, time-sensitive facts,
+or the current competitive landscape. Limit the search to 1-3 targeted questions.
+If a source is unavailable, missing, or conflicts with another source, label it
+not checked / unconfirmed instead of presenting it as fact.
+
+Output: positive and negative targets, verified facts (with sources), unchecked
+items and reversal conditions, realistic options and tradeoffs, worth_doing / do_now,
+and the smallest next step.
+```
+
 ## Artifacts
 
 The default is one inline card in the conversation. Write one durable record only when at least one threshold applies: the decision must survive across sessions; it is costly or hard to reverse; multiple owners need a shared boundary; or material facts are disputed and need an auditable trail.
@@ -28,7 +78,7 @@ The default is one inline card in the conversation. Write one durable record onl
     decision.md
 ```
 
-The same [`decision.md`](clear-mind-skill/references/templates/decision.md) template serves inline and durable records; a durable record additionally contains sources, open assumptions, a revisit condition, and handoff status.
+The same [`decision.md`](clear-mind-skill/references/templates/decision.md) template serves inline and durable records; it records evidence mode and unchecked material, while a durable record additionally contains sources, open assumptions, a revisit condition, and handoff status.
 
 ## Boundary
 

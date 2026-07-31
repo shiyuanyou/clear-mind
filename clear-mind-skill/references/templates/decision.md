@@ -12,6 +12,7 @@ negative_target: <what must not be sacrificed or accidentally built>
 worth_doing: <yes | conditional | no>
 do_now: <now | later | no>
 handoff: <none | enloom-recommended>
+evidence_mode: <none | repository | external>
 ```
 
 ## Facts
@@ -21,6 +22,10 @@ handoff: <none | enloom-recommended>
 ## Assumptions
 
 - <unverified belief> — reversal condition: <what would change this decision>
+
+## Not Checked
+
+- <material fact not checked because the selected mode excludes it, a source was unavailable, or sources conflict> — decision effect: <what would change if confirmed>
 
 ## Preferences
 
