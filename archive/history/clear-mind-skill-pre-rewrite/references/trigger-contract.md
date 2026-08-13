@@ -35,7 +35,7 @@ If no mode is requested, default to `none`. A user can choose a mode in the requ
 2. Inspect only decision-changing evidence permitted by `evidence_mode`. Treat unverified claims as assumptions and name the reversal condition.
 3. Compare only realistic options and their material tradeoffs.
 4. Emit one inline decision card with `worth_doing` and `do_now`.
-5. Persist one `decision.md` only if the cross-session, costly/irreversible, multi-owner, or evidence-dispute threshold is met.
+5. Persist one `decision.md` only if the persistence threshold in SKILL.md §Evidence and Persistence is met (cross-session / costly-or-irreversible / multi-owner / evidence-dispute).
 
 The card must distinguish facts, assumptions, preferences, and the recommendation. A `worth_doing=no` result requires a reframe or smallest learning step. A `do_now=later` result requires an observable revisit condition.
 

@@ -1,61 +1,113 @@
 ---
 name: clear-mind
-description: Use this skill when a user brings a raw idea, vague requirement, or proposed feature and needs a concise decision about whether it is worth doing and whether to act now. Do not use it for direct implementation requests, clear bug fixes, single-file edits, factual Q&A, or when the user says to proceed directly.
+description: 投入执行前还没决定值不值得做、现在要不要做的时候用——把模糊想法压成一张可检查的决策卡。已经决定要做、明确实现、修 bug、单文件改、事实问答时别用。
 ---
 
 # Clear-Mind
 
-Clear-Mind is a decision compressor used before commitment. It decides whether and when to act; it is not a default requirements-analysis pipeline or an execution workflow.
+模糊想法很容易被展开成需求分析，或者直接开工后才发现不值得、现在不该做。Clear-Mind 只做一件事：在投入执行前，把「值不值得」和「现在做不做」压清楚。
 
-## First Move
+它是可选的。不是默认分析管线，也不启动执行。
 
-1. Run the [trigger check](references/trigger-contract.md).
-2. `direct` → complete the requested task normally. Do not produce a decision card or write a Clear-Mind file.
-3. `decision` → inspect only evidence that could change the recommendation or whose failure cost is material, then emit one concise decision card using the [canonical template](references/templates/decision.md).
+所以只锁住容易丢的东西：**两轴独立、事实/假设/偏好/建议分开、只查会改变建议的证据、默认对话内联。** 普通细节交给模型。
 
-Answer in one pass. Include only facts, assumptions, preferences, conflicts, options, and tradeoffs that affect the choice. Mark unknowns as unknown; do not manufacture evidence or turn ordinary uncertainty into a research project.
+## 什么时候用
 
-## Decision Contract
+用户带着原始想法、模糊诉求或尚未拍板的方向，需要先判断值不值得、现在要不要投入——这时候用。
 
-Every non-direct decision card must distinguish these labels:
+已经决定要做的别用。本 skill 不是执行入口：发现已经决定了就停，不产决策卡、不写 Clear-Mind 文件。
 
-- **Facts** — observed claims with a source or locator when available.
-- **Assumptions** — unverified beliefs, including what would reverse them.
-- **Preferences** — stakeholder value choices; never present them as facts.
-- **Recommendation** — the synthesized judgment, traceable to the preceding labels.
+拿不准时问一句就够：「你已经决定要做，还是要先判断值不值得、现在要不要做？」答案已经清楚就不要问。
 
-State both axes explicitly:
+## 两轴，分开写
+
+每张卡给出两条独立结论，不要合成一句「建议做」：
 
 ```text
 worth_doing = yes | conditional | no
 do_now = now | later | no
 ```
 
-`worth_doing=no` must include either a better problem frame or the smallest learning step that could reopen the decision. `do_now=later` must include an observable revisit condition. A negative or deferred decision ends with that reframe, evidence request, or learning step; it does not become an execution plan.
+两轴独立：值得但现在不做，和不值得，不是一回事。
 
-## Evidence and Persistence
+`worth_doing=no` 必须附带更好的问题框定，或能重新打开判断的最小学习步骤。`do_now=later` 必须有可观察的再评估条件。否定或推迟到此结束，不要变成执行计划。
 
-Default output is an inline card in the conversation. Gather deeper evidence only when an unknown could reverse the recommendation or failure cost is high.
+## 怎么压
 
-Persist exactly one `decision.md` at `.clear-mind/<created>-<project>/decision.md` only when at least one condition holds:
+一次过，一张卡。只收入会影响选择的事实、假设、偏好、冲突、选项和取舍。未知标未知，不编证据，不把普通不确定做成调研项目。
 
-1. The decision must survive across sessions.
-2. It is materially costly or hard to reverse.
-3. Multiple owners need a durable shared boundary.
-4. Material facts are disputed or need an auditable evidence trail.
+### 标签
 
-Otherwise, do not create a file. The durable record uses the same card plus source locators, open assumptions, a revisit condition, and its handoff status.
+没有标签分离，卡就只是一段建议，无法检查：
 
-## Handoff Boundary
+- **事实** — 已观察到的主张；有来源或定位就写上。未查过的不要写在这里。
+- **假设** — 未核实的信念，以及什么会推翻它。
+- **偏好** — 利益相关方的价值选择；不要扮成事实。
+- **建议** — 由前面三类推出来的判断，能追回去。
 
-Clear-Mind owns only the decision and its optional record. For accepted work that is long-running, multi-stage, cross-session, multi-owner, or needs independently evidenced execution, it may recommend Enloom. It never invokes Enloom, dispatches workers, creates `.enloom/**`, or begins execution automatically.
+### 证据
 
-## Live Reference Map
+只查会改变建议的证据。默认用眼前材料——对话里已经给的、用户已经指向的。用户临时说「看仓库」或「查外部」时，按那次请求判断；不要把它做成命名协议或固定配方。
 
-- [trigger-contract.md](references/trigger-contract.md) — the `direct` / `decision` routing contract.
-- [decision.md](references/templates/decision.md) — one card for inline and durable decisions.
-- [honest-limitations.md](references/honest-limitations.md) — trust calibration for the single-pass model.
+查不到、来源不可用、过期或互相冲突：标未查或写成假设，并写推翻条件。不要写成事实。
 
-## History
+### 决策卡
 
-Historical material lives in [archive/history](../archive/history/README.md). It is provenance, not current instruction.
+信息清单，不是表单。空项省略。
+
+```markdown
+## 问题
+一句话说要判断什么。
+
+## 正目标 / 负目标
+成功是什么；什么不能牺牲、不能顺便建成。
+
+## 事实
+- 已观察到的主张（有来源或定位就写上）
+
+## 假设
+- 未核实的信念 — 推翻条件：…
+
+## 偏好
+- 价值选择，不是事实
+
+## 关键冲突与现实选项
+现在真实存在的选项，以及取舍。不要列不会被选的假选项。
+
+## 建议
+worth_doing / do_now，以及为何服务正目标、不踩负目标。
+
+## 下一步或再框定
+最小的安全承诺，或能改变认知的学习动作。
+`worth_doing=no` 时写再框定或最小学习；`do_now=later` 时写可观察的再评估条件。
+```
+
+默认只在对话里给出这张卡。
+
+### 落盘
+
+需要跨会话还找得到、或决策难回滚时，才写一份记录：
+
+```text
+.clear-mind/<created>-<project>/decision.md
+```
+
+一决策一记录，不搞项目。否则不要建文件。内联和落盘用同一张卡，不要另做一套栏目。
+
+## 和 Enloom 的边界
+
+Clear-Mind 只拥有判断和可选的那份记录。已经接受、而且够长、多分阶段、要跨会话、多 owner、或需要独立执行证据的工作，可以建议用 Enloom。不调用 Enloom、不建 `.enloom/**`、不派任务、不自动开工。
+
+## 诚实限制
+
+- 卡让推理可检查，不是独立复核。高影响决策应在本 skill 之外要求更强证据，或再推一遍。
+- 证据以查到的为界。没查到的失败模式可以推翻结论。
+- 本 skill 不验证下游有没有做对。判断质量和执行质量是两件事。
+
+## 不做
+
+- 不把已决定的活接过来做完。
+- 不展开成多阶段需求分析。
+- 不穷举证据，不把不确定做成调研项目。
+- 不调用 Enloom，不建 `.enloom/**`。
+- 不强制所有任务进入本 skill。
