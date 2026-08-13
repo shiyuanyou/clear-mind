@@ -1,0 +1,17 @@
+.enloom/2026-08-13-clear-mind-simplify/state.md
+  h_21e7cd51f487a9 5-6
+clear-mind-skill/SKILL.md
+  h_21e7cd51f487a9 3,8,12,16,20,31,59-60,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "793fb73ab72c00b994653bd5eb64ec51d6a36f1c",
+  "prompts": {},
+  "logical_commit_id": "793fb73ab72c00b994653bd5eb64ec51d6a36f1c",
+  "humans": {
+    "h_21e7cd51f487a9": {
+      "author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    }
+  }
+}
