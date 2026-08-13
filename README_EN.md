@@ -94,4 +94,4 @@ For the executable source of truth, see [clear-mind-skill/SKILL.md](clear-mind-s
 | [`archive/history/`](archive/history/README.md) | Historical design, examples, and provenance; not current instruction |
 | [`.enloom/`](.enloom/) | Orchestration state for this project, not Clear-Mind runtime documentation |
 
-The installed copy is at `/Users/bigo/.agents/skills/clear-mind/` and was synchronized with `clear-mind-skill/` in P3; `diff -qr` verifies parity. Future source changes still require an explicit installed-copy sync.
+The installed copy is at `/Users/bigo/.agents/skills/clear-mind/` and stays in sync with `clear-mind-skill/`; `diff -qr` verifies parity. Future source changes still require an explicit installed-copy sync.

@@ -89,4 +89,4 @@ Clear-Mind 只负责“是否做、何时做”的判断。对于已接受且长
 | [`archive/history/`](archive/history/README.md) | 历史设计、示例和版本溯源；非当前指令 |
 | [`.enloom/`](.enloom/) | 本项目的编排状态，不是 Clear-Mind 运行时文档 |
 
-已安装副本位于 `/Users/bigo/.agents/skills/clear-mind/`，已在 P3 与 `clear-mind-skill/` 同步；`diff -qr` 验证两者一致。后续源包变更仍需显式同步安装副本。
+已安装副本位于 `/Users/bigo/.agents/skills/clear-mind/`，与 `clear-mind-skill/` 保持同步；`diff -qr` 验证两者一致。后续源包变更仍需显式同步安装副本。
