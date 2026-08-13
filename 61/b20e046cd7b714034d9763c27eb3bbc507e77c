@@ -1,0 +1,69 @@
+.enloom/2026-08-07-clear-mind-prompt-ssoT/archive/P1-entry.md
+  h_21e7cd51f487a9 1-60
+.enloom/2026-08-07-clear-mind-prompt-ssoT/decisions.md
+  h_21e7cd51f487a9 1-13
+.enloom/2026-08-07-clear-mind-prompt-ssoT/project_state.md
+  h_21e7cd51f487a9 1-85
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T001-constraint-audit/output.md
+  h_21e7cd51f487a9 1-190
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T001-constraint-audit/report.md
+  h_21e7cd51f487a9 1-35
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T001-constraint-audit/review-result.md
+  h_21e7cd51f487a9 1-19
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T001-constraint-audit/task.md
+  h_21e7cd51f487a9 1-78
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T002-proposal-implementation/output.md
+  h_21e7cd51f487a9 1-102
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T002-proposal-implementation/report.md
+  h_21e7cd51f487a9 1-115
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T002-proposal-implementation/review-result.md
+  h_21e7cd51f487a9 1-16
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T002-proposal-implementation/task.md
+  h_21e7cd51f487a9 1-58
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T003-dogfood-simplified-prompt/output.md
+  h_21e7cd51f487a9 1-217
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T003-dogfood-simplified-prompt/report.md
+  h_21e7cd51f487a9 1-34
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T003-dogfood-simplified-prompt/review-result.md
+  h_21e7cd51f487a9 1-22
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T003-dogfood-simplified-prompt/task.md
+  h_21e7cd51f487a9 1-55
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T004-independent-review/output.md
+  h_21e7cd51f487a9 1-106
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T004-independent-review/report.md
+  h_21e7cd51f487a9 1-111
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T004-independent-review/review-result.md
+  h_21e7cd51f487a9 1-18
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T004-independent-review/task.md
+  h_21e7cd51f487a9 1-46
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T005-installed-sync/output.md
+  h_21e7cd51f487a9 1-40
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T005-installed-sync/report.md
+  h_21e7cd51f487a9 1-105
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T005-installed-sync/review-result.md
+  h_21e7cd51f487a9 1-15
+.enloom/2026-08-07-clear-mind-prompt-ssoT/runs/T005-installed-sync/task.md
+  h_21e7cd51f487a9 1-52
+.enloom/2026-08-07-clear-mind-prompt-ssoT/tasks/phase-plan-P1.md
+  h_21e7cd51f487a9 1-76
+.enloom/task_board.md
+  h_21e7cd51f487a9 8
+PLAYBOOK.md
+  h_21e7cd51f487a9 30-33
+README.md
+  h_21e7cd51f487a9 92
+README_EN.md
+  h_21e7cd51f487a9 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "61b20e046cd7b714034d9763c27eb3bbc507e77c",
+  "prompts": {},
+  "logical_commit_id": "61b20e046cd7b714034d9763c27eb3bbc507e77c",
+  "humans": {
+    "h_21e7cd51f487a9": {
+      "author": "shiyuanyou <shiyuanyou@bigo.sg>"
+    }
+  }
+}
